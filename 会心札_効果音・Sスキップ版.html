@@ -136,18 +136,18 @@ li{margin-bottom:4px}
   </div>
   <div class="side" id="s0"></div>
   <div class="hand" id="hand"></div>
-  <div class="row"><button class="btn" id="redraw">手札を入れ替える（1行動）</button><button class="btn" id="quit">タイトルへ戻る</button></div>
+  <div class="row"><button class="btn" id="redraw">カード交換（枚数維持・1行動）</button><button class="btn" id="quit">タイトルへ戻る</button></div>
   <ul id="log" aria-label="対戦の記録"></ul>
  </div>
  <div id="cardTip" role="tooltip" aria-hidden="true"><strong class="tip-title"></strong><p class="tip-flavor"></p><p class="tip-effect"></p></div>
 </section>
 <section id="v-rules" hidden>
- <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵のHPは550（つよいCPUは660）。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
- <h2>手番とカード補充</h2><ul><li>手札4枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・奪取・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。</li><li>「横取り」は相手の手札4枚のうちランダムに2枚を公開し、その中から1枚を選んでコピーします。相手のHPを最大HPの5%回復させます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。</li><li>相手の手札は通常は見えませんが、「横取り」を使うと候補2枚だけ確認できます。</li></ul>
- <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が5%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が0.2ずつ上がります（最大7倍）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
+ <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは550（つよいCPUは660）。敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
+ <h2>手番とカード補充</h2><ul><li>手札4枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・奪取・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「横取り」は相手の手札からランダムに2枚を公開し、その中から1枚を選んで自分の手札に移します。横取りされたカードは相手の手札からなくなります。相手のHPを最大HPの5%回復させます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。</li><li>相手の手札は通常は見えませんが、「横取り」を使うと候補2枚だけ確認できます。</li></ul>
+ <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。同時に、犠牲1枚につき使用時点の最大HPの10%（複数枚なら枚数分）のダメージを自分が受けます。最大HPは減少しません。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が5%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が0.2ずつ上がります（最大7倍）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
  <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
  <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき3%減らします（最大30%）。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
- <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど積み重なります。クリティカル防御は1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>相手のHPは1勝ごとに、最初の値の5%ずつ増えます。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
+ <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど積み重なります。クリティカル防御は1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
  <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p>
  <h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷100がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
 </section>
@@ -172,7 +172,7 @@ const CARDS={
  guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-3%（最大-30%）。',buff:'guard'},
  critdef:{n:'クリティカル防御',t:'def',c:1,d:'永続効果：受けるダメージを40%軽減し、軽減した分の50%を相手に返す。',buff:'critdef'},
  heal:{n:'手当て',t:'heal',c:1,d:'HPを150回復。各巡に25%の確率で追加される。',heal:150},
- steal:{n:'横取り',t:'steal',c:1,d:'相手の手札4枚のうちランダムに2枚を公開し、その中から1枚を選んでコピー。相手のHPを最大HPの5%回復する。',steal:true},
+ steal:{n:'横取り',t:'steal',c:1,d:'相手の手札からランダムに2枚を公開し、その中から1枚を選んで自分の手札に移す。横取りされたカードは相手の手札からなくなる。相手のHPを最大HPの5%回復する。',steal:true},
  extra:{n:'代償の追加札',t:'extra',c:1,d:'ランダムなカードを2枚獲得する。次の自分のターンは行動できない。',extra:true},
  fear:{n:'威圧',t:'deb',c:1,d:'2ターン、相手の与えるダメージ-35%。',foe:['weak',2]},
  break:{n:'鎧砕き',t:'deb',c:2,d:'3ターン、相手が受ける攻撃ダメージ+35%。',foe:['vuln',3]},
@@ -191,7 +191,7 @@ const FLAVOR={
  sdef:'受けた痛みを蓄え、反撃の盾に変える。',satk:'相手の強ささえ、こちらの一撃へ変える。',
  steal:'相手の札を借り受ける。その代わりに癒やしを与える。',extra:'一枚を得る代償に、次の手番を捧げる。'
 };
-const STATUS={weak:['与ダメ-35%','bad'],vuln:['被ダメ+35%','bad'],poison:['毒','bad']};
+const STATUS={weak:['与ダメ-35%','bad'],vuln:['被ダメ+35%','bad'],emptyVuln:['手札切れ：被ダメ+50%（あと3ターン）','bad'],poison:['毒','bad']};
 const BUFF_MAX={atk:10,crit:Infinity,mult:10,guard:10,critdef:1};
 const noBuff=()=>({atk:0,crit:0,mult:0,guard:0,critdef:0});
 const SKILLS={atk:{n:'与ダメージ',txt:l=>`与ダメ+${l*5}%`},mult:{n:'会心ダメージ',txt:l=>`会心倍率+${(l*0.3).toFixed(1)}`},def:{n:'防御',txt:l=>`被ダメ-${l*4}%`}};
@@ -226,7 +226,9 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},skills=noSkill(
  G.p[0].defMultiplier=Math.max(1,Number(perma.def)||1);
  G.p[0].max=Math.max(Math.round(HP_MAX*permanentHP),Math.round(run.maxHP||HP_MAX));
  G.p[0].hp=Math.max(1,Math.min(G.p[0].max,Math.round(run.hp??G.p[0].max)));
- G.p[1].hp=G.p[1].max=Math.round(550*(level===2?1.2:1)*(1+HP_UP*run.wins));
+ const enemyScale=1.1*((Number(run.wins)||0)+1);
+ G.p[1].hp=G.p[1].max=Math.round(550*(level===2?1.2:1)*enemyScale);
+ G.p[1].atkMultiplier=enemyScale;
  return G;
 }
 function critRate(p,c){return Math.max(0,CRIT_BASE+(p.b.crit||0)*5+((c&&c.crit)||0));}
@@ -235,11 +237,11 @@ function hitDamage(me,foe,power,crit){
  let d=power*(1+me.b.atk*0.05)*(1+(me.sk?.atk||0)*0.05)*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0));
  if(crit)d*=critMult(me);
  if(me.half)d*=0.5;
- d*=(1+(foe.st.vuln?0.35:0))*(1-Math.min(0.95,foe.b.guard*0.03*(foe.defMultiplier||1)))*(1-Math.min(0.95,(foe.sk?.def||0)*0.04*(foe.defMultiplier||1)));
+ d*=(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*(1-Math.min(0.95,foe.b.guard*0.03*(foe.defMultiplier||1)))*(1-Math.min(0.95,(foe.sk?.def||0)*0.04*(foe.defMultiplier||1)));
  return Math.round(d);
 }
 function specialAttackDamage(me,foe,base){
- let d=base*(me.atkMultiplier||1)*(1+(foe.st.vuln?0.35:0))*(1-Math.min(0.95,foe.b.guard*0.03*(foe.defMultiplier||1)))*(1-Math.min(0.95,(foe.sk?.def||0)*0.04*(foe.defMultiplier||1)));
+ let d=base*(me.atkMultiplier||1)*(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*(1-Math.min(0.95,foe.b.guard*0.03*(foe.defMultiplier||1)))*(1-Math.min(0.95,(foe.sk?.def||0)*0.04*(foe.defMultiplier||1)));
  return Math.max(0,Math.round(d));
 }
 function reflectDamage(G,sourceIndex,targetIndex,amount,ev){
@@ -273,6 +275,7 @@ function spendGauge(G,ev){
 }
 function startTurn(G){
  const ev=[],p=G.p[G.turn];G.acts=1;G.used=0;G.count++;
+ if(p.hand.length===0)draw(p,Math.random);
  if((p.skipTurns||0)>0){p.skipTurns--;G.acts=0;ev.push({k:'skip',who:G.turn});return ev;}
  if(p.st.poison){p.hp=Math.max(0,p.hp-POISON);ev.push({k:'poison',who:G.turn,v:POISON,hp:p.hp});if(G.turn===1)G.exp+=POISON;checkWin(G);if(G.winner!==null)return ev;}
  p.gauge+=GAUGE_TURN;spendGauge(G,ev);return ev;
@@ -285,7 +288,16 @@ function endTurn(G){
 /* index === -1 は手札の総入れ替え */
 function play(G,index,r=Math.random,options={}){
  const who=G.turn,me=G.p[who],foe=G.p[1-who],ev=[];
- if(index<0){me.hand=[];ev.push({k:'redraw',who});}
+ if(me.hand.length===0)return ev;
+ if(index<0){
+  const keepCount=me.hand.length;
+  me.hand=[];
+  for(let n=0;n<keepCount;n++){
+   if(!me.deck.length)refillDeck(me,r);
+   me.hand.push(me.deck.pop());
+  }
+  ev.push({k:'redraw',who,count:keepCount});
+ }
  else{
   const key=me.hand[index],c=CARDS[key];
   if(!c)return ev;
@@ -295,7 +307,12 @@ function play(G,index,r=Math.random,options={}){
   for(const si of sacrificeIndices)if(si>=0&&si<me.hand.length)me.hand.splice(si,1);
   const sacrificeCount=sacrificeIndices.length,damageFactor=sacrificeCount>0?1.5+sacrificeCount:1;
   ev.push({k:'card',who,key});
-  if(sacrificeCount)ev.push({k:'sacrifice',who,count:sacrificeCount});
+  if(sacrificeCount){
+   const hpCost=Math.round(me.max*0.10*sacrificeCount);
+   me.hp=Math.max(0,me.hp-hpCost);
+   ev.push({k:'sacrifice',who,count:sacrificeCount,hpCost,max:me.max,hp:me.hp});
+   checkWin(G);
+  }
   if(c.power)for(let i=0;i<(c.hits||1)&&G.winner===null;i++){
    const q=Math.min(1,critRate(me,c)/100),powered=c.power*damageFactor;if(who===0)G.exp+=hitDamage(me,foe,powered,false)*(1-q)+hitDamage(me,foe,powered,true)*q;
    const crit=r()<q,v=hitDamage(me,foe,powered,crit);resolveIncoming(G,1-who,who,v,ev,{crit});checkWin(G);
@@ -315,13 +332,16 @@ function play(G,index,r=Math.random,options={}){
   }
   if(c.slow)foe.gauge=Math.max(0,foe.gauge-c.slow);
   if(c.speed)me.gauge+=c.speed;
-  if(c.steal&&foe.hand.length){let chosen=options.stealIndex;if(!Number.isInteger(chosen)||chosen<0||chosen>=foe.hand.length){const pool=foe.hand.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const visible=pool.slice(0,Math.min(2,pool.length));chosen=visible[Math.floor(r()*visible.length)];}const stolen=foe.hand[chosen];me.hand.push(stolen);const heal=Math.round(foe.max*0.05),old=foe.hp;foe.hp=Math.min(foe.max,foe.hp+heal);ev.push({k:'steal',who,card:stolen});ev.push({k:'heal',who:1-who,v:foe.hp-old,hp:foe.hp,max:foe.max});}
+  if(c.steal&&foe.hand.length){let chosen=options.stealIndex;if(!Number.isInteger(chosen)||chosen<0||chosen>=foe.hand.length){const pool=foe.hand.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const visible=pool.slice(0,Math.min(2,pool.length));chosen=visible[Math.floor(r()*visible.length)];}const stolen=foe.hand.splice(chosen,1)[0];me.hand.push(stolen);const heal=Math.round(foe.max*0.05),old=foe.hp;foe.hp=Math.min(foe.max,foe.hp+heal);ev.push({k:'steal',who,card:stolen});ev.push({k:'heal',who:1-who,v:foe.hp-old,hp:foe.hp,max:foe.max});}
   if(c.extra){const keys=Object.keys(CARDS);for(let n=0;n<2;n++){const added=keys[Math.floor(r()*keys.length)];me.hand.push(added);ev.push({k:'extra',who,card:added});}me.skipTurns=(me.skipTurns||0)+1;}
  }
  G.acts--;G.used++;
  const k=ev[0]?.key;
  if(k&&CARDS[k].again&&G.used+G.acts<MAX_ACTS){G.acts++;ev.push({k:'more',who});}
- spendGauge(G,ev);draw(me,r);checkWin(G);
+ spendGauge(G,ev);
+ if(index>=0&&me.hand.length===0){me.st.emptyVuln={turns:3};ev.push({k:'emptyVuln',who,turns:3});}
+ if(index>=0)draw(me,r);
+ checkWin(G);
  return ev;
 }
 function scoreCard(G,key){
@@ -517,9 +537,9 @@ async function show(events,t){
    log(`${name(e.who)}：${CARDS[e.key].n}`);renderPile();ms=e.who?800:250;
   }
   else if(e.k==='redraw'){$('banner').textContent=`${name(e.who)}は手札を入れ替えた`;log($('banner').textContent);ms=600;}
-  else if(e.k==='steal'){$('banner').textContent=`${name(e.who)}は「${CARDS[e.card].n}」を横取り！`;log(`　相手の手札から「${CARDS[e.card].n}」をコピーした`);ms=700;}
+  else if(e.k==='steal'){$('banner').textContent=`${name(e.who)}は「${CARDS[e.card].n}」を横取り！`;log(`　相手の手札から「${CARDS[e.card].n}」を奪い、自分の手札に移した`);ms=700;}
   else if(e.k==='extra'){$('banner').textContent=`追加で「${CARDS[e.card].n}」を獲得`;log(`　「${CARDS[e.card].n}」を追加獲得`);ms=500;}
-  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}`);ms=550;}
+  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（HP ${e.hp}/${e.max}）`);ms=650;}
   else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');ms=700;}
   else if(['hit','poison','reflect','specialHit'].includes(e.k)){
    if(e.k==='poison')$('banner').textContent=`${name(e.who)}に毒ダメージ`;
@@ -568,6 +588,7 @@ async function advance(events){
  const t=token;busy=true;render();
  await show(events,t);
  while(t===token&&G.winner===null){
+  if(G.p[G.turn].hand.length===0){G.acts=0;pendingAction=null;$('stageAction').innerHTML='';log(`${name(G.turn)}：手札がないため、補充されるまで行動できない`);$('banner').textContent=`${name(G.turn)}は手札がないため行動できない`;render();}
   if(G.acts<=0){const ev=endTurn(G);if(G.winner===null){$('banner').textContent=`${name(G.turn)}の手番`;}render();await wait(500);await show(ev,t);continue;}
   if(G.turn===0)break;
   persist();render();await wait(350);if(t!==token)return;
