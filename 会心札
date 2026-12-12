@@ -1,11 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>会心札</title>
-<meta name="claude:search" content="ブラウザで遊べる戦略カードゲーム。簡易ログインでユーザーごとにセーブデータを管理し、CPUと1対1で対戦する。">
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 札を打つ卓: 藍の布、象牙の札、朱の会心 */
-#auth{max-width:420px;margin:8vh auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
-#auth h2{margin-top:0}#auth input{width:100%;padding:11px;margin:5px 0 12px;border-radius:6px;border:1px solid var(--line);background:#0c192b;color:var(--ink);font:inherit}#auth .row{justify-content:flex-start}#authMsg{min-height:22px;color:var(--bad);font-size:12px}#logout{margin-left:auto}
 :root{color-scheme:dark;--cloth:#14233b;--panel:#1d3050;--line:#38507a;--ink:#eef0f6;--dim:#a9b6d0;--paper:#f3eedf;--sumi:#1c1a17;--shu:#ff5a36;--gold:#f2c14e;
  --atk:#b3341f;--buf:#8a6200;--deb:#5b3a8e;--one:#0f6e66;--def:#356d52;--sdef:#276b9b;--satk:#8b3d63;--heal:#267c70;--good:#6fd3a0;--bad:#ff8d7a;
  --disp:Georgia,'Yu Mincho','Hiragino Mincho ProN',serif;--body:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -64,15 +60,11 @@ button{font:inherit;cursor:pointer}
 .choice-card{min-width:118px;max-width:160px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--sumi);font-weight:800}
 .choice-card.selected{outline:3px solid var(--gold);border-color:var(--gold)}
 .choice-card em{display:block;font-size:11px;color:#555;font-style:normal}.choice-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.hand{display:flex;justify-content:center;align-items:flex-end;gap:0;padding:26px 14px 18px;min-height:222px;border:2px solid #d3b66a;border-radius:14px;background:linear-gradient(145deg,#203754,#101d32);box-shadow:inset 0 0 0 4px #ffffff0d,0 8px 22px #0004;overflow:visible}
-.card{position:relative;isolation:isolate;overflow:visible;background:var(--paper);color:var(--sumi);border:2px solid color-mix(in srgb,var(--c),#fff 28%);border-top:8px solid var(--c);border-radius:9px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:174px;width:clamp(132px,22%,168px);max-width:168px;flex:1 1 0;transition:transform .18s,box-shadow .18s;transform-origin:bottom center;z-index:0;box-shadow:0 8px 16px #0006,inset 0 0 0 4px #ffffff44}
+.hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:7px;padding:16px 10px;min-height:190px;border:2px solid #d3b66a;border-radius:14px;background:linear-gradient(145deg,#203754,#101d32);box-shadow:inset 0 0 0 4px #ffffff0d,0 8px 22px #0004;overflow:visible}
+.card{position:relative;isolation:isolate;overflow:visible;background:var(--paper);color:var(--sumi);border:2px solid color-mix(in srgb,var(--c),#fff 28%);border-top:8px solid var(--c);border-radius:9px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:160px;width:100%;min-width:0;max-width:none;flex:initial;transition:transform .18s,box-shadow .18s;transform-origin:bottom center;z-index:0;box-shadow:0 8px 16px #0006,inset 0 0 0 4px #ffffff44}
 .card::before{content:attr(data-mark);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(76px,18vw,138px);line-height:1;font-weight:900;color:var(--c);opacity:.20;pointer-events:none;z-index:0;transform:rotate(-10deg)}
 .card::after{content:'';position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--c),#fff 38%);border-radius:4px;pointer-events:none;z-index:0}
 .card>*{position:relative;z-index:1}
-.hand .card:nth-child(1){transform:rotate(-8deg) translateY(8px)}
-.hand .card:nth-child(2){transform:rotate(-3deg) translateY(2px)}
-.hand .card:nth-child(3){transform:rotate(3deg) translateY(2px)}
-.hand .card:nth-child(4){transform:rotate(8deg) translateY(8px)}
 .hand .card:hover,.hand .card:focus-visible{transform:translateY(-20px) rotate(0deg) scale(1.07);z-index:15;box-shadow:0 8px 16px #0008}
 .cards .card:hover,.cards .card:focus-visible{transform:translateY(-3px);z-index:15}
 .card em{font-style:normal;font-size:11px;font-weight:900;color:var(--c);display:flex;align-items:center;gap:5px}.type-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:13px;line-height:1}.card em .type-mark{font-size:13px}
@@ -98,20 +90,11 @@ li{margin-bottom:4px}
 .node:disabled{cursor:default;color:var(--dim)}
 .node.got{border-color:var(--gold);color:var(--gold)}
 .perma-upgrades{grid-column:1/-1;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:14px}.perma-upgrades h3{margin:0 0 6px;font-family:var(--disp);color:var(--gold)}.perma-upgrades p{margin:6px 0 10px;font-size:13px;color:var(--dim)}.perma-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.perma-grid .node{min-height:90px}@media(max-width:520px){.perma-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.hand{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:22px 12px 16px;min-height:194px}.hand::-webkit-scrollbar{display:none}.hand .card{flex:0 0 124px;width:124px;min-height:154px;margin-inline:-7px;padding:8px}.hand .card:first-child{margin-left:0}.hand .card:last-child{margin-right:4px}.hand .card:hover,.hand .card:focus-visible{transform:translateY(-14px) rotate(0deg) scale(1.04)}}
+@media(max-width:620px){.hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 7px}.hand .card{min-height:145px;padding:7px 6px}.hand .card strong{font-size:15px}.hand .card em{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<section id="auth">
- <h2>会心札にログイン</h2>
- <p class="meta">このブラウザ内でアカウントとセーブデータを管理します。別の端末への引き継ぎには対応していません。</p>
- <label for="authName">ユーザー名</label><input id="authName" maxlength="20" autocomplete="username" placeholder="ユーザー名">
- <label for="authPass">パスワード</label><input id="authPass" type="password" minlength="4" autocomplete="current-password" placeholder="4文字以上">
- <div class="row"><button class="btn main" id="loginBtn">ログイン</button><button class="btn" id="registerBtn">新規登録</button></div>
- <p id="authMsg" aria-live="polite"></p>
- <p class="meta">※簡易ログインです。アカウント情報はこのブラウザ内に保存され、強固な本人確認やオンライン同期はありません。</p>
-</section>
-<div class="wrap" id="app" hidden>
-<header><h1>会心<span>札</span></h1><nav><a href="#play">対戦</a><a href="#rules">ルール</a><a href="#cards">カード</a><a href="#skills">スキル</a></nav><button class="btn" id="logout">ログアウト</button></header>
+<div class="wrap" id="app">
+<header><h1>会心<span>札</span></h1><nav><a href="#play">対戦</a><a href="#rules">ルール</a><a href="#cards">カード</a><a href="#skills">スキル</a></nav></header>
 <main>
 <section id="v-play">
  <div id="start">
@@ -124,6 +107,11 @@ li{margin-bottom:4px}
    <button class="btn" data-level="1"><strong>ふつう</strong><small>はじめての人向け</small></button>
    <button class="btn" data-level="2"><strong>つよい</strong><small>CPUは最善手を狙い、HPも2割多い</small></button>
   </div>
+  <section class="side" id="resetPanel">
+   <b>転生リセット</b>
+   <p class="meta" id="resetInfo">累計期待ダメージ÷50の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
+   <div class="row"><span class="meta" id="resetStats"></span><button class="btn main" id="resetRun" disabled>リセット（期待ダメージ不足）</button></div>
+  </section>
   <p class="meta" id="record"></p>
  </div>
  <div id="game" hidden class="wrap">
@@ -143,36 +131,35 @@ li{margin-bottom:4px}
 </section>
 <section id="v-rules" hidden>
  <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは550（つよいCPUは660）。敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
- <h2>手番とカード補充</h2><ul><li>手札4枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・奪取・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「横取り」は相手の手札からランダムに2枚を公開し、その中から1枚を選んで自分の手札に移します。横取りされたカードは相手の手札からなくなります。相手のHPを最大HPの5%回復させます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。</li><li>相手の手札は通常は見えませんが、「横取り」を使うと候補2枚だけ確認できます。</li></ul>
- <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。同時に、犠牲1枚につき使用時点の最大HPの10%（複数枚なら枚数分）のダメージを自分が受けます。最大HPは減少しません。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が5%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が0.2ずつ上がります（最大7倍）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
+ <h2>手番とカード補充</h2><p>自分またはCPUの手番が始まるたびに、そのプレイヤーのHPが最大HPの3%回復します（最大HPを超えません）。</p><ul><li>手札7枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。</li></ul>
+ <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。同時に、犠牲1枚につき使用時点の最大HPの7.5%（複数枚なら枚数分）のダメージを自分が受けます。最大HPは減少しません。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が5%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が0.5ずつ上がります（上限なし）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
  <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
- <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき3%減らします（最大30%）。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
- <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど積み重なります。クリティカル防御は1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
- <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p>
- <h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷100がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
+ <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき3%減らします。防御力・スキル防御と合算し、軽減率が100%を超えた分は相手へ反射します。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、手札が3枚未満のときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
+ <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。クリティカル防御だけは1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
+ <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>リセットすると、累計期待ダメージ÷50を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。連勝・バフ・現在の戦闘はリセットされます。ゴールドと習得済みスキルは保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷100がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
 </section>
-<section id="v-cards" hidden><h2>カード一覧</h2><p class="meta">カテゴリ巡回方式：回復以外の9カテゴリが各巡1枚。回復は各巡25%の確率で追加されます。</p><div class="cards" id="list"></div></section>
+<section id="v-cards" hidden><h2>カード一覧</h2><p class="meta">カテゴリ巡回方式：回復以外の8カテゴリが各巡1枚。回復は各巡25%の確率で追加されます。</p><div class="cards" id="list"></div></section>
 <section id="v-skills" hidden><h2>スキルツリー</h2><p class="num" id="gold"></p><p class="meta">各列を上から順に習得します。すべてのスキルを習得すると、100ゴールドごとに現在の最大HP・攻撃力・防御効果をすべて10%強化できます。強化とゴールドはこのブラウザに保存されます。</p><div class="tree" id="tree"></div></section>
 </main>
 </div>
 <script>
-const HP_MAX=1100, HAND=4, CRIT_BASE=5, CRIT_MULT=5, POISON=45, HP_UP=0.05, MAX_ACTS=3, GAUGE_TURN=20;
-const TYPES={atk:'攻撃',satk:'特殊攻撃',def:'防御',sdef:'特殊防御',buf:'バフ',deb:'デバフ',one:'ワンモア',heal:'回復',steal:'奪取',extra:'追加札'};
-const TYPE_MARK={atk:'⚔',satk:'◆',def:'🛡',sdef:'⛨',buf:'✦',deb:'☠',one:'↗',heal:'✚',steal:'⇄',extra:'＋'};
+const HP_MAX=1100, HAND=7, CRIT_BASE=5, CRIT_MULT=5, POISON=45, HP_UP=0.05, MAX_ACTS=3, GAUGE_TURN=20, SAC_DEF_COST=2, CRIT_STEP=0.5, SKILL_CRIT_STEP=0.5;
+const TYPES={atk:'攻撃',satk:'特殊攻撃',def:'防御',sdef:'特殊防御',buf:'バフ',deb:'デバフ',one:'ワンモア',heal:'回復',extra:'追加札'};
+const TYPE_MARK={atk:'⚔',satk:'◆',def:'🛡',sdef:'⛨',buf:'✦',deb:'☠',one:'↗',heal:'✚',extra:'＋'};
 // 回復以外の9カテゴリは各巡1枚。回復は巡ごとに25%の確率で追加。
-const BAG_TYPES=['atk','satk','def','sdef','buf','deb','one','steal','extra'];
+const BAG_TYPES=['atk','satk','def','sdef','buf','deb','one','extra'];
 const CARDS={
  slash:{n:'斬撃',t:'atk',c:3,d:'100ダメージ。',power:100},
  combo:{n:'連撃',t:'atk',c:2,d:'45ダメージを3回。1回ごとに会心を判定。',power:45,hits:3},
  heavy:{n:'重撃',t:'atk',c:2,d:'180ダメージ。会心率は5%下がる。',power:180,crit:-5},
  pierce:{n:'急所突き',t:'atk',c:2,d:'80ダメージ。この攻撃は会心率+10%。',power:80,crit:10},
- power:{n:'力溜め',t:'buf',c:2,d:'永続で与えるダメージ+5%（最大+50%）。',buff:'atk'},
+ power:{n:'力溜め',t:'buf',c:2,d:'永続で与えるダメージ+5%。上限なし。',buff:'atk'},
  focus:{n:'集中',t:'buf',c:2,d:'永続で会心率+5%。会心率の上限はない。',buff:'crit'},
- edge:{n:'会心の心得',t:'buf',c:2,d:'永続で会心倍率+0.2（最大7倍）。',buff:'mult'},
- guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-3%（最大-30%）。',buff:'guard'},
+ edge:{n:'会心の心得',t:'buf',c:2,d:'永続で会心倍率+0.5。上限なし。',buff:'mult'},
+ guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-3%。上限なし（軽減は最大95%まで）。',buff:'guard'},
  critdef:{n:'クリティカル防御',t:'def',c:1,d:'永続効果：受けるダメージを40%軽減し、軽減した分の50%を相手に返す。',buff:'critdef'},
+ sacrificeDefense:{n:'代償防御',t:'def',c:1,d:'使うとき手札を2枚消費する。次に受ける攻撃を必ず完全に防ぐ。防御後のデメリットはない。',sacrificeDefense:true},
  heal:{n:'手当て',t:'heal',c:1,d:'HPを150回復。各巡に25%の確率で追加される。',heal:150},
- steal:{n:'横取り',t:'steal',c:1,d:'相手の手札からランダムに2枚を公開し、その中から1枚を選んで自分の手札に移す。横取りされたカードは相手の手札からなくなる。相手のHPを最大HPの5%回復する。',steal:true},
  extra:{n:'代償の追加札',t:'extra',c:1,d:'ランダムなカードを2枚獲得する。次の自分のターンは行動できない。',extra:true},
  fear:{n:'威圧',t:'deb',c:1,d:'2ターン、相手の与えるダメージ-35%。',foe:['weak',2]},
  break:{n:'鎧砕き',t:'deb',c:2,d:'3ターン、相手が受ける攻撃ダメージ+35%。',foe:['vuln',3]},
@@ -186,15 +173,15 @@ const CARDS={
 const FLAVOR={
  slash:'迷いを断ち切る、一太刀。',combo:'一撃で終わらないなら、三度重ねる。',heavy:'重さこそ、揺るがぬ答え。',pierce:'守りの隙間に、刃を通す。',
  power:'静かに力を蓄え、次の一撃に託す。',focus:'呼吸を整え、狙いを一点に定める。',edge:'刃の光が、会心の兆しを映す。',guard:'崩れぬ構えが、次の一手を支える。',
- critdef:'受け止めるだけではない。痛みを返す守り。',heal:'傷を癒やし、次の戦いへ備える。',fear:'その一歩を、恐れで鈍らせる。',break:'堅い鎧にも、必ず綻びはある。',
+ critdef:'受け止めるだけではない。痛みを返す守り。',sacrificeDefense:'札を捧げ、迫る一撃を完全に無へ帰す。',heal:'傷を癒やし、次の戦いへ備える。',fear:'その一歩を、恐れで鈍らせる。',break:'堅い鎧にも、必ず綻びはある。',
  venom:'刃に残る毒は、時を味方につける。',bind:'足を止め、流れをこちらへ引き寄せる。',gale:'風をまとい、もう一度前へ。',quick:'刹那をつかみ、手数で押し切る。',
  sdef:'受けた痛みを蓄え、反撃の盾に変える。',satk:'相手の強ささえ、こちらの一撃へ変える。',
- steal:'相手の札を借り受ける。その代わりに癒やしを与える。',extra:'一枚を得る代償に、次の手番を捧げる。'
+ extra:'一枚を得る代償に、次の手番を捧げる。'
 };
-const STATUS={weak:['与ダメ-35%','bad'],vuln:['被ダメ+35%','bad'],emptyVuln:['手札切れ：被ダメ+50%（あと3ターン）','bad'],poison:['毒','bad']};
-const BUFF_MAX={atk:10,crit:Infinity,mult:10,guard:10,critdef:1};
+const STATUS={weak:['与ダメ-35%','bad'],weak40:['代償防御：与ダメ-40%','bad'],vuln:['被ダメ+35%','bad'],emptyVuln:['手札切れ：被ダメ+50%（あと3ターン）','bad'],poison:['毒','bad']};
+const BUFF_MAX={atk:Infinity,crit:Infinity,mult:Infinity,guard:Infinity,critdef:1};
 const noBuff=()=>({atk:0,crit:0,mult:0,guard:0,critdef:0});
-const SKILLS={atk:{n:'与ダメージ',txt:l=>`与ダメ+${l*5}%`},mult:{n:'会心ダメージ',txt:l=>`会心倍率+${(l*0.3).toFixed(1)}`},def:{n:'防御',txt:l=>`被ダメ-${l*4}%`}};
+const SKILLS={atk:{n:'与ダメージ',txt:l=>`与ダメ+${l*5}%`},mult:{n:'会心ダメージ',txt:l=>`会心倍率+${(l*SKILL_CRIT_STEP).toFixed(1)}`},def:{n:'防御',txt:l=>`被ダメ-${l*4}%`}};
 const COSTS=[20,40,70,110,160];
 const noSkill=()=>({atk:0,mult:0,def:0});
 
@@ -215,7 +202,7 @@ function refillDeck(p,r){
  p.bagsSinceHeal=0;p.healDue=false;
 }
 function draw(p,r){while(p.hand.length<HAND){if(!p.deck.length)refillDeck(p,r);p.hand.push(p.deck.pop());}}
-function newPlayer(r){const p={hp:HP_MAX,max:HP_MAX,gauge:0,st:{},b:noBuff(),sk:noSkill(),atkMultiplier:1,defMultiplier:1,specialDefenseReady:false,specialDefense:false,deck:[],discard:[],hand:[],bagsSinceHeal:0,healDue:false,skipTurns:0};draw(p,r);return p;}
+function newPlayer(r){const p={hp:HP_MAX,max:HP_MAX,gauge:0,st:{},b:noBuff(),sk:noSkill(),atkMultiplier:1,defMultiplier:1,specialDefenseReady:false,specialDefense:false,sacrificeDefense:false,deck:[],discard:[],hand:[],bagsSinceHeal:0,healDue:false,skipTurns:0};draw(p,r);return p;}
 function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},skills=noSkill(),perma={}){
  const G={v:3,level,p:[newPlayer(r),newPlayer(r)],turn:r()<0.5?0:1,acts:0,used:0,count:0,winner:null,exp:0,playedCards:[]};
  G.p[1-G.turn].gauge=40;
@@ -232,16 +219,16 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},skills=noSkill(
  return G;
 }
 function critRate(p,c){return Math.max(0,CRIT_BASE+(p.b.crit||0)*5+((c&&c.crit)||0));}
-function critMult(p){return Math.round((CRIT_MULT+p.b.mult*0.2+(p.sk?.mult||0)*0.3)*10)/10;}
+function critMult(p){return Math.round((CRIT_MULT+p.b.mult*CRIT_STEP+(p.sk?.mult||0)*SKILL_CRIT_STEP)*10)/10;}
 function hitDamage(me,foe,power,crit){
- let d=power*(1+me.b.atk*0.05)*(1+(me.sk?.atk||0)*0.05)*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0));
+ let d=power*(1+me.b.atk*0.05)*(1+(me.sk?.atk||0)*0.05)*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0)-(me.st.weak40?0.4:0));
  if(crit)d*=critMult(me);
  if(me.half)d*=0.5;
- d*=(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*(1-Math.min(0.95,foe.b.guard*0.03*(foe.defMultiplier||1)))*(1-Math.min(0.95,(foe.sk?.def||0)*0.04*(foe.defMultiplier||1)));
+ d*=(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-((foe.b.guard||0)*0.03+(foe.sk?.def||0)*0.04)*(foe.defMultiplier||1));
  return Math.round(d);
 }
 function specialAttackDamage(me,foe,base){
- let d=base*(me.atkMultiplier||1)*(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*(1-Math.min(0.95,foe.b.guard*0.03*(foe.defMultiplier||1)))*(1-Math.min(0.95,(foe.sk?.def||0)*0.04*(foe.defMultiplier||1)));
+ let d=base*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0)-(me.st.weak40?0.4:0))*(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-((foe.b.guard||0)*0.03+(foe.sk?.def||0)*0.04)*(foe.defMultiplier||1));
  return Math.max(0,Math.round(d));
 }
 function reflectDamage(G,sourceIndex,targetIndex,amount,ev){
@@ -254,8 +241,20 @@ function reflectDamage(G,sourceIndex,targetIndex,amount,ev){
 }
 function resolveIncoming(G,targetIndex,attackerIndex,damage,ev,meta={}){
  const target=G.p[targetIndex];let amount=Math.max(0,Math.round(damage));
+ if(target.sacrificeDefense){
+  target.sacrificeDefense=false;
+  ev.push({k:'sacrificeDefenseUsed',who:targetIndex,attacker:attackerIndex});
+  ev.push({k:meta.k||'hit',who:targetIndex,v:0,crit:!!meta.crit,hp:target.hp});
+  return 0;
+ }
+ // 守りの構え・スキル防御・基礎防御を合算。100%を超えた軽減率は超過分を攻撃者へ反射する。
+ const reduction=((target.b.guard||0)*0.03+(target.sk?.def||0)*0.04)*(target.defMultiplier||1);
+ if(reduction>0){
+  const reflected=Math.round(amount*Math.max(0,reduction-1));
+  if(reflected>0)reflectDamage(G,targetIndex,attackerIndex,reflected,ev);
+  amount=Math.round(amount*Math.max(0,1-reduction));
+ }
  // 特殊防御を構えていない間だけ、被弾で使用権を得る。構え中は反射成功まで維持する。
- if(!target.specialDefense)target.specialDefenseReady=true;
  if(target.b.critdef){const cut=Math.round(amount*0.4);amount-=cut;reflectDamage(G,targetIndex,attackerIndex,Math.round(cut*0.5),ev);}
  if(target.specialDefense){
   const cut=Math.round(amount*0.3);amount-=cut;
@@ -276,6 +275,8 @@ function spendGauge(G,ev){
 function startTurn(G){
  const ev=[],p=G.p[G.turn];G.acts=1;G.used=0;G.count++;
  if(p.hand.length===0)draw(p,Math.random);
+ const regen=Math.min(p.max-p.hp,Math.round(p.max*0.03));
+ if(regen>0){p.hp+=regen;ev.push({k:'turnRegen',who:G.turn,v:regen,hp:p.hp,max:p.max});}
  if((p.skipTurns||0)>0){p.skipTurns--;G.acts=0;ev.push({k:'skip',who:G.turn});return ev;}
  if(p.st.poison){p.hp=Math.max(0,p.hp-POISON);ev.push({k:'poison',who:G.turn,v:POISON,hp:p.hp});if(G.turn===1)G.exp+=POISON;checkWin(G);if(G.winner!==null)return ev;}
  p.gauge+=GAUGE_TURN;spendGauge(G,ev);return ev;
@@ -302,13 +303,18 @@ function play(G,index,r=Math.random,options={}){
   const key=me.hand[index],c=CARDS[key];
   if(!c)return ev;
   if(c.specialDefense&&(!me.specialDefenseReady||me.specialDefense))return ev;
+  if(c.sacrificeDefense&&(me.sacrificeDefense||me.hand.length-1<SAC_DEF_COST))return ev;
   me.hand.splice(index,1);
-  const sacrificeIndices=(options.sacrificeIndices||[]).map(i=>i>index?i-1:i).sort((a,b)=>b-a);
-  for(const si of sacrificeIndices)if(si>=0&&si<me.hand.length)me.hand.splice(si,1);
-  const sacrificeCount=sacrificeIndices.length,damageFactor=sacrificeCount>0?1.5+sacrificeCount:1;
+  const isCostCard=!!c.sacrificeDefense;
+  let sacIdx=[...new Set((options.sacrificeIndices||[]).map(i=>i>index?i-1:i))].filter(i=>i>=0&&i<me.hand.length);
+  if(isCostCard&&sacIdx.length!==SAC_DEF_COST)sacIdx=me.hand.map((k,i)=>({i,s:scoreCard(G,k)})).sort((a,b)=>a.s-b.s).slice(0,SAC_DEF_COST).map(x=>x.i);
+  sacIdx.sort((a,b)=>b-a);
+  const discarded=sacIdx.map(si=>me.hand.splice(si,1)[0]);
+  const sacrificeCount=isCostCard?0:sacIdx.length,damageFactor=sacrificeCount>0?1.5+sacrificeCount:1;
   ev.push({k:'card',who,key});
+  if(isCostCard)ev.push({k:'costDiscard',who,cards:discarded});
   if(sacrificeCount){
-   const hpCost=Math.round(me.max*0.10*sacrificeCount);
+   const hpCost=Math.round(me.max*0.075*sacrificeCount);
    me.hp=Math.max(0,me.hp-hpCost);
    ev.push({k:'sacrifice',who,count:sacrificeCount,hpCost,max:me.max,hp:me.hp});
    checkWin(G);
@@ -324,6 +330,7 @@ function play(G,index,r=Math.random,options={}){
   if(c.power)me.half=!!c.halve;
   if(c.buff)me.b[c.buff]=Math.min(BUFF_MAX[c.buff],(me.b[c.buff]||0)+1);
   if(c.specialDefense){me.specialDefenseReady=false;me.specialDefense=true;ev.push({k:'sdef',who});}
+  if(c.sacrificeDefense){me.sacrificeDefense=true;ev.push({k:'sacrificeDefense',who});}
   if(c.foe){foe.st[c.foe[0]]={turns:c.foe[1]};}
   if(c.heal){
    const oldHp=me.hp,oldMax=me.max;
@@ -332,7 +339,6 @@ function play(G,index,r=Math.random,options={}){
   }
   if(c.slow)foe.gauge=Math.max(0,foe.gauge-c.slow);
   if(c.speed)me.gauge+=c.speed;
-  if(c.steal&&foe.hand.length){let chosen=options.stealIndex;if(!Number.isInteger(chosen)||chosen<0||chosen>=foe.hand.length){const pool=foe.hand.map((_,i)=>i);for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}const visible=pool.slice(0,Math.min(2,pool.length));chosen=visible[Math.floor(r()*visible.length)];}const stolen=foe.hand.splice(chosen,1)[0];me.hand.push(stolen);const heal=Math.round(foe.max*0.05),old=foe.hp;foe.hp=Math.min(foe.max,foe.hp+heal);ev.push({k:'steal',who,card:stolen});ev.push({k:'heal',who:1-who,v:foe.hp-old,hp:foe.hp,max:foe.max});}
   if(c.extra){const keys=Object.keys(CARDS);for(let n=0;n<2;n++){const added=keys[Math.floor(r()*keys.length)];me.hand.push(added);ev.push({k:'extra',who,card:added});}me.skipTurns=(me.skipTurns||0)+1;}
  }
  G.acts--;G.used++;
@@ -354,19 +360,19 @@ function scoreCard(G,key){
  if(c.specialAttack){const n=specialAttackDamage(me,foe,Math.round(foe.max/20));s+=n*1.2;if(n>=foe.hp)s+=5000;}
  if(c.buff&&(me.b[c.buff]||0)<BUFF_MAX[c.buff])s+=(c.buff==='crit'&&critRate(me)>=100?0:{atk:200,crit:190,mult:150,guard:160,critdef:380}[c.buff]);
  if(c.specialDefense)s+=260;
+ if(c.sacrificeDefense)s+=(me.sacrificeDefense||me.hand.length-1<SAC_DEF_COST)?-1e9:330;
  if(c.foe){const [k]=c.foe;if(!foe.st[k]){s+={weak:120,vuln:150+atks*40,poison:135}[k];}}
  if(c.heal){s+=Math.min(c.heal,me.max-me.hp)*(me.hp<600?1.2:0.5);if(me.hp+c.heal>me.max)s+=260;}
  if(c.slow)s+=Math.min(c.slow,foe.gauge)*2;
  if(c.speed)s+=me.gauge+c.speed>=100&&G.used+G.acts<MAX_ACTS?330:150;
  if(c.again&&G.used+G.acts<MAX_ACTS)s+=220;
- if(c.steal)s+=foe.hand.length?240+Math.min(200,Math.max(0,foe.max-foe.hp)*0.15):0;
  if(c.extra)s+=90;
  if(c.halve)s-=120;
  return s;
 }
 function cpuChoose(G,level,r=Math.random){
  const me=G.p[G.turn],h=me.hand;
- const legal=h.map((k,i)=>({k,i})).filter(x=>!CARDS[x.k].specialDefense||(me.specialDefenseReady&&!me.specialDefense));
+ const legal=h.map((k,i)=>({k,i})).filter(x=>(!CARDS[x.k].specialDefense||(me.specialDefenseReady&&!me.specialDefense))&&(!CARDS[x.k].sacrificeDefense||(!me.sacrificeDefense&&h.length-1>=SAC_DEF_COST)));
  if(!legal.length)return -1;
  if(level===0)return legal[Math.floor(r()*legal.length)].i;
  const noise=level===2?0:600;
@@ -380,25 +386,35 @@ function cpuChoose(G,level,r=Math.random){
 const $=id=>document.getElementById(id);
 const LV=['よわい','ふつう','つよい'];
 let G=null,busy=false,token=0,logs=[],displayHP=[HP_MAX,550],pileSignature=null,pendingAction=null;
-let save={run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1}},confirmLevel=null,activeUser=null;
+let save={run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1}},confirmLevel=null,activeUser='local';
 const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1}});
-function loadProfile(user){activeUser=user;save=blankSave();try{save={...save,...JSON.parse(localStorage.getItem('kaishin3:'+user))}}catch{};normalizeSave();$('auth').hidden=true;$('app').hidden=false;title();}
+function loadLocal(){
+ activeUser='local';save=blankSave();
+ try{
+  let raw=localStorage.getItem('kaishin3:local')||localStorage.getItem('kaishin3');
+  if(!raw){for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('kaishin3:')){raw=localStorage.getItem(key);if(raw)break;}}}
+  if(raw)save={...save,...JSON.parse(raw)};
+ }catch{}
+ normalizeSave();$('app').hidden=false;title();
+}
 function normalizeSave(){
 save.permaStats={hp:1,atk:1,def:1,...(save.permaStats||{})};
 for(const k of ['hp','atk','def']){const n=Number(save.permaStats[k]);save.permaStats[k]=Number.isFinite(n)&&n>=1?n:1;}
 save.skills={...noSkill(),...(save.skills||{})};
 if(save.run?.buffs)save.run.buffs={...noBuff(),...save.run.buffs};
+if(Array.isArray(save.G?.playedCards))save.G.playedCards=save.G.playedCards.filter(e=>CARDS[e.key]);
 if(save.G?.p)save.G.p.forEach(p=>{
- p.b={...noBuff(),...p.b};p.specialDefenseReady=!!p.specialDefenseReady;p.specialDefense=!!p.specialDefense;
+ p.b={...noBuff(),...p.b};p.specialDefenseReady=!!p.specialDefenseReady;p.specialDefense=!!p.specialDefense;p.sacrificeDefense=!!p.sacrificeDefense;
  if(!Array.isArray(p.deck))p.deck=[];
  if(!Array.isArray(p.hand))p.hand=[];
  if(!Number.isInteger(p.bagsSinceHeal)||p.bagsSinceHeal<0)p.bagsSinceHeal=0;
  p.healDue=!!p.healDue;
+ p.hand=p.hand.map(k=>CARDS[k]?k:'slash');p.deck=p.deck.filter(k=>CARDS[k]);
  // 旧セーブの残りデッキは使い切ってから、新しい7種1巡へ移行する。
 });
 }
-const store=()=>{if(!activeUser)return;try{localStorage.setItem('kaishin3:'+activeUser,JSON.stringify(save))}catch{}};
-const BL={atk:b=>`与ダメ+${b*5}%`,crit:b=>`会心率+${b*5}%`,mult:b=>`会心倍率+${(b*0.2).toFixed(1)}`,guard:b=>`被ダメ-${b*3}%`,critdef:()=>`クリティカル防御（被ダメ-40%・半分反射）`};
+const store=()=>{try{localStorage.setItem('kaishin3:local',JSON.stringify(save))}catch{}};
+const BL={atk:b=>`与ダメ+${b*5}%`,crit:b=>`会心率+${b*5}%`,mult:b=>`会心倍率+${(b*CRIT_STEP).toFixed(1)}`,guard:b=>`被ダメ-${b*3}%`,critdef:()=>`クリティカル防御（被ダメ-40%・半分反射）`};
 const buffs=b=>Object.keys(BL).filter(k=>b[k]).map(k=>BL[k](b[k]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const name=i=>i?'CPU':'あなた';
@@ -407,6 +423,7 @@ function effectText(k,me,foe){
  if(c.power){const hits=c.hits||1;parts.push(`現在の目安ダメージ：通常 ${hitDamage(me,foe,c.power,false)}×${hits}／会心 ${hitDamage(me,foe,c.power,true)}×${hits}`);}
  if(c.specialAttack)parts.push(`今回の基礎ダメージ：${Math.round(foe.max/20)}`);
  if(c.specialDefense)parts.push(me.specialDefense?'現在：発動待機中':me.specialDefenseReady?'現在：使用可能':'現在：相手の攻撃を受けるまで使用不可');
+ if(c.sacrificeDefense)parts.push(me.sacrificeDefense?'現在：すでに構えている（重ねがけ不可）':`手札${SAC_DEF_COST}枚を消費して使用（手札3枚以上で使用可）`);
  return parts.join(' ');
 }
 function face(k){const c=CARDS[k];return `<em><span class="type-mark">${TYPE_MARK[c.t]}</span>${TYPES[c.t]}</em><strong>${c.n}</strong>`;}
@@ -433,7 +450,7 @@ document.addEventListener('focusin',e=>{const card=e.target.closest?.('.card[dat
 document.addEventListener('focusout',e=>{if(e.target.closest?.('.card[data-card]'))hideCardTip();});
 function side(i){
  const p=G.p[i],shown=Math.max(0,Math.min(p.max,displayHP[i]??p.hp));
- const chips=Object.entries(p.st).map(([k,s])=>`<span class="chip ${STATUS[k][1]}">${STATUS[k][0]} あと${s.turns}</span>`).join('')+(i===0&&p.atkMultiplier>1?`<span class="chip good">永久攻撃力×${p.atkMultiplier.toFixed(2)}</span>`:'')+(i===0&&p.defMultiplier>1?`<span class="chip good">永久防御効果×${p.defMultiplier.toFixed(2)}</span>`:'')+(p.sk?.atk?[`スキル 与ダメ+${p.sk.atk*5}%`]:[]).concat(p.sk?.def?[`スキル 被ダメ-${p.sk.def*4}%`]:[],buffs(p.b)).map(t=>`<span class="chip good">${t}</span>`).join('')+(p.specialDefenseReady?'<span class="chip good">特殊防御：使用可能</span>':'')+(p.specialDefense?'<span class="chip good">特殊防御：発動待機</span>':'')+(p.half?'<span class="chip bad">次の攻撃1/2</span>':'');
+ const chips=Object.entries(p.st).map(([k,s])=>`<span class="chip ${STATUS[k][1]}">${STATUS[k][0]} あと${s.turns}</span>`).join('')+(i===0&&p.atkMultiplier>1?`<span class="chip good">永久攻撃力×${p.atkMultiplier.toFixed(2)}</span>`:'')+(i===0&&p.defMultiplier>1?`<span class="chip good">永久防御効果×${p.defMultiplier.toFixed(2)}</span>`:'')+(p.sk?.atk?[`スキル 与ダメ+${p.sk.atk*5}%`]:[]).concat(p.sk?.def?[`スキル 被ダメ-${p.sk.def*4}%`]:[],buffs(p.b)).map(t=>`<span class="chip good">${t}</span>`).join('')+(p.specialDefenseReady?'<span class="chip good">特殊防御：使用可能</span>':'')+(p.specialDefense?'<span class="chip good">特殊防御：発動待機</span>':'')+(p.sacrificeDefense?'<span class="chip good">代償防御：次の攻撃を完全防御</span>':'')+(p.half?'<span class="chip bad">次の攻撃1/2</span>':'');
  $('s'+i).className='side'+(G.turn===i&&G.winner===null?' active':'');
  $('s'+i).innerHTML=`<div class="row"><b>${name(i)}${i?`（${LV[G.level]}・${save.run.wins+(G.done&&!G.winner?0:1)}戦目）`:''}</b><span class="num hp-value">HP ${Math.ceil(shown)} / ${p.max}</span></div>
  <div class="bar hp-bar ${shown/p.max<.3?'low':''}"><i style="width:${shown/p.max*100}%"></i></div>
@@ -484,8 +501,8 @@ function renderPile(){
 function render(){
  side(0);side(1);renderPile();
  const mine=G.turn===0&&!busy&&G.winner===null,me=G.p[0],foe=G.p[1];
- $('hand').innerHTML=me.hand.map((k,i)=>{const c=CARDS[k],locked=c.specialDefense&&(!me.specialDefenseReady||me.specialDefense);
-   return `<button class="card ${c.t}" data-i="${i}" data-card="${k}" data-mark="${TYPE_MARK[c.t]}" aria-disabled="${!mine||locked}" aria-label="${c.n}。カーソル上に説明を表示">${face(k)}</button>`}).join('');
+ $('hand').innerHTML=me.hand.map((k,i)=>{const c=CARDS[k],locked=(c.specialDefense&&(!me.specialDefenseReady||me.specialDefense))||(c.sacrificeDefense&&(me.sacrificeDefense||me.hand.length-1<SAC_DEF_COST));
+   return `<button class="card ${c.t}" data-i="${i}" data-card="${k}" data-mark="${TYPE_MARK[c.t]}" aria-disabled="${!!(!mine||locked)}" aria-label="${c.n}。カーソル上に説明を表示">${face(k)}</button>`}).join('');
  $('redraw').disabled=!mine;
  $('log').innerHTML=logs.map(t=>`<li>${t}</li>`).join('');
  if(G.winner!==null){const o=G.over;if(G.winner===0){$('banner').textContent=`勝利！ ${save.run.wins}連勝`;$('stageAction').textContent='次の敵へ自動で進みます…';}else{$('banner').textContent=`ゲームオーバー　${o.wins}連勝　${o.score}ゴールド獲得`;$('stageAction').innerHTML=`<button class="btn main" id="again">最初から挑戦する</button> <a class="btn" href="#skills">スキル強化</a>`;}}
@@ -537,9 +554,9 @@ async function show(events,t){
    log(`${name(e.who)}：${CARDS[e.key].n}`);renderPile();ms=e.who?800:250;
   }
   else if(e.k==='redraw'){$('banner').textContent=`${name(e.who)}は手札を入れ替えた`;log($('banner').textContent);ms=600;}
-  else if(e.k==='steal'){$('banner').textContent=`${name(e.who)}は「${CARDS[e.card].n}」を横取り！`;log(`　相手の手札から「${CARDS[e.card].n}」を奪い、自分の手札に移した`);ms=700;}
+  else if(e.k==='costDiscard'){$('banner').textContent=`${name(e.who)}は手札${e.cards.length}枚を消費`;log(`　消費したカード：${e.cards.map(k=>CARDS[k]?.n||'?').join('、')}`);ms=600;}
   else if(e.k==='extra'){$('banner').textContent=`追加で「${CARDS[e.card].n}」を獲得`;log(`　「${CARDS[e.card].n}」を追加獲得`);ms=500;}
-  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（HP ${e.hp}/${e.max}）`);ms=650;}
+  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（最大HPの7.5%×${e.count}、HP ${e.hp}/${e.max}）`);ms=650;}
   else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');ms=700;}
   else if(['hit','poison','reflect','specialHit'].includes(e.k)){
    if(e.k==='poison')$('banner').textContent=`${name(e.who)}に毒ダメージ`;
@@ -550,21 +567,27 @@ async function show(events,t){
    if(e.hp!==undefined)hpChange={who:e.who,hp:e.hp,duration:e.k==='poison'?650:720};
    ms=e.crit?900:550;
   }
+  else if(e.k==='turnRegen'){$('banner').textContent=`${name(e.who)}のHPがターン経過で回復`;log(`　ターン開始時にHPが${e.v}回復（HP ${e.hp}/${e.max}）`);hpChange={who:e.who,hp:e.hp,duration:650};}
   else if(e.k==='heal'){$('banner').textContent=e.maxUp?'最大HP上昇！ 全回復':`${name(e.who)}が回復`;log(e.maxUp?`　最大HPが${e.oldMax}から${e.max}に上昇し、全回復`:`　HPが${e.v}回復`);if(e.hp!==undefined)hpChange={who:e.who,hp:e.hp,duration:700};}
   else if(e.k==='sdef'){$('banner').textContent=`${name(e.who)}は特殊防御を構えた`;log('　特殊防御を発動待機');ms=650;}
+  else if(e.k==='sacrificeDefense'){$('banner').textContent=`${name(e.who)}は代償防御を構えた`;log('　札を消費して、次に受ける攻撃を完全に防ぐ構えを取った');ms=650;}
+  else if(e.k==='sacrificeDefenseUsed'){$('banner').textContent=`${name(e.who)}の代償防御！攻撃を完全に防いだ`;log(`　${name(e.who)}は攻撃を完全に防御した`);ms=850;}
   else if(e.k==='sdefUsed'){$('banner').textContent=`${name(e.who)}の特殊防御が反射して消えた`;log('　反射が発生し、特殊防御の効果が消えた');ms=550;}
   else if(e.k==='more'){$('banner').textContent=`${name(e.who)}はワンモア！`;log('　ワンモア！');ms=600;}
   side(0);side(1);if(hpChange)hpTask=animateHP(hpChange.who,hpChange.hp,t,hpChange.duration);await Promise.all([wait(ms),hpTask||Promise.resolve()]);
  }
 }
 
-function beginStealChoice(index){
- const foe=G.p[1],pool=foe.hand.map((_,i)=>i);
- for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
- const options=pool.slice(0,Math.min(2,pool.length));
- if(!options.length){advance(play(G,index));return;}
- pendingAction={kind:'steal',index,options};
- $('stageAction').innerHTML=`<div class="choice-panel"><b>横取りするカードを選択</b><p class="meta">公開された2枚のうち、獲得したいカードを1枚選んでください。</p><div class="choice-cards">${options.map(i=>{const k=foe.hand[i],c=CARDS[k];return `<button class="choice-card" data-steal-choice="${i}"><em>${TYPES[c.t]}</em>${c.n}</button>`;}).join('')}</div><button class="btn" data-choice-cancel>キャンセル</button></div>`;
+function beginCostChoice(index){
+ const me=G.p[0],card=CARDS[me.hand[index]],available=me.hand.map((k,i)=>({k,i})).filter(x=>x.i!==index);
+ pendingAction={kind:'defcost',index,selected:[]};
+ $('stageAction').innerHTML=`<div class="choice-panel"><b>消費するカードを${SAC_DEF_COST}枚選択</b><p class="meta">選んだ${SAC_DEF_COST}枚を捨てて「${card.n}」を使い、次に受ける攻撃を完全に防ぎます。</p><div class="choice-cards">${available.map(x=>{const c=CARDS[x.k];return `<button class="choice-card" data-cost-index="${x.i}"><em>${TYPES[c.t]}</em>${c.n}</button>`;}).join('')}</div><div class="choice-actions"><button class="btn main" data-cost-confirm disabled>消費するカードを選んでください（0/${SAC_DEF_COST}）</button><button class="btn" data-choice-cancel>キャンセル</button></div></div>`;
+}
+function refreshCostChoice(){
+ const p=pendingAction;if(!p||p.kind!=='defcost')return;
+ $('stageAction').querySelectorAll('[data-cost-index]').forEach(b=>b.classList.toggle('selected',p.selected.includes(+b.dataset.costIndex)));
+ const ok=$('stageAction').querySelector('[data-cost-confirm]');
+ if(ok){ok.disabled=p.selected.length!==SAC_DEF_COST;ok.textContent=ok.disabled?`消費するカードを選んでください（${p.selected.length}/${SAC_DEF_COST}）`:`この${SAC_DEF_COST}枚を消費して「${CARDS[G.p[0].hand[p.index]].n}」を使用`;}
 }
 function beginSacrificeChoice(index){
  const me=G.p[0],card=CARDS[me.hand[index]],available=me.hand.map((k,i)=>({k,i})).filter(x=>x.i!==index);
@@ -579,7 +602,8 @@ function refreshSacrificeChoice(){
 }
 
 function finish(){
- if(G.winner===null||G.done)return;G.done=true;const run=save.run;run.exp+=G.exp;
+ if(G.winner===null||G.done)return;
+ G.done=true;const run=save.run;run.exp+=G.exp;
  if(G.winner===0){run.wins++;run.buffs={...G.p[0].b};run.maxHP=G.p[0].max;const heal=Math.round(G.p[0].max*0.20);run.hp=Math.min(run.maxHP,G.p[0].hp+heal);run.lastCarryHeal=run.hp-G.p[0].hp;save.bestWins=Math.max(save.bestWins,run.wins);}
  else{G.over={wins:run.wins,score:Math.round(run.exp/100)};save.bestScore=Math.max(save.bestScore,G.over.score);save.gold+=G.over.score;tree();}
 }
@@ -635,9 +659,28 @@ const alive=()=>save.run&&!(save.G&&save.G.done&&save.G.winner===1);
 function resume(){
  if(save.G&&!save.G.done){pileSignature=null;enter();G=save.G;G.playedCards=G.playedCards||[];displayHP=G.p.map(p=>p.hp);logs=[];renderPile();advance([]);}else battle();
 }
+function expectedDamageTotal(){
+ const runExp=Number(save.run?.exp)||0;
+ const activeExp=(save.G&&!save.G.done)?(Number(save.G.exp)||0):0;
+ return Math.max(0,runExp+activeExp);
+}
+function updateResetPanel(){
+ const exp=expectedDamageTotal(),factor=exp/50,ps=save.permaStats;
+ $('resetStats').textContent=`期待ダメージ ${Math.floor(exp).toLocaleString()} ／ 強化倍率 ×${factor.toFixed(2)}　現在：HP ×${ps.hp.toFixed(2)}・攻撃 ×${ps.atk.toFixed(2)}・防御 ×${ps.def.toFixed(2)}`;
+ const b=$('resetRun');b.disabled=exp<50;
+ b.textContent=exp>=50?`転生リセット（3能力 ×${factor.toFixed(2)}）`:'リセット（期待ダメージ50以上で解放）';
+}
+function resetRun(){
+ const exp=expectedDamageTotal(),factor=exp/50;
+ if(exp<50||!Number.isFinite(factor)||factor<1)return;
+ if(!confirm(`期待ダメージ ${Math.floor(exp).toLocaleString()} ÷ 50 = ×${factor.toFixed(2)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝とバフをリセットします。実行しますか？`))return;
+ for(const k of ['hp','atk','def'])save.permaStats[k]=Number((save.permaStats[k]*factor).toPrecision(12));
+ save.run=null;save.G=null;save.resetCount=(save.resetCount||0)+1;
+ store();tree();title();
+}
 function title(){token++;G=null;busy=false;confirmLevel=null;$('start').hidden=false;$('game').hidden=true;$('warn').hidden=true;
  $('resume').hidden=!alive();if(alive())$('resume').textContent=`つづきから（${LV[save.run.level]}・${save.run.wins}連勝中）`;
- $('record').textContent=save.bestWins||save.bestScore?`このブラウザの最高記録：${save.bestWins}連勝／1回の獲得 ${save.bestScore}ゴールド`:'';}
+ $('record').textContent=save.bestWins||save.bestScore?`このブラウザの最高記録：${save.bestWins}連勝／1回の獲得 ${save.bestScore}ゴールド`:'';updateResetPanel();}
 
 document.addEventListener('keydown',e=>{
  if((e.key==='s'||e.key==='S')&&pendingAction?.kind==='sacrifice'&&G&&!busy&&G.turn===0&&G.winner===null){
@@ -667,39 +710,20 @@ document.addEventListener('click',e=>{
   }
   store();tree();
  }
+ else if(b.id==='resetRun')resetRun();
  else if(b.id==='resume')resume();
  else if(b.id==='quit'){pendingAction=null;title();}
  else if(b.id==='again')G.winner?begin(G.level):battle();
  else if(G&&!busy&&G.turn===0&&G.winner===null){
   if(b.dataset.choiceCancel!==undefined){pendingAction=null;$('stageAction').innerHTML='';}
-  else if(pendingAction?.kind==='steal'&&b.dataset.stealChoice!==undefined){const action=pendingAction;pendingAction=null;$('stageAction').innerHTML='';advance(play(G,action.index,Math.random,{stealIndex:+b.dataset.stealChoice}));}
+  else if(pendingAction?.kind==='defcost'&&b.dataset.costIndex!==undefined){const i=+b.dataset.costIndex,arr=pendingAction.selected;pendingAction.selected=arr.includes(i)?arr.filter(x=>x!==i):(arr.length<SAC_DEF_COST?[...arr,i]:arr);refreshCostChoice();}
+  else if(pendingAction?.kind==='defcost'&&b.dataset.costConfirm!==undefined){const action=pendingAction;if(action.selected.length!==SAC_DEF_COST)return;pendingAction=null;$('stageAction').innerHTML='';advance(play(G,action.index,Math.random,{sacrificeIndices:action.selected}));}
   else if(pendingAction?.kind==='sacrifice'&&b.dataset.sacrificeIndex!==undefined){const i=+b.dataset.sacrificeIndex,arr=pendingAction.selected;pendingAction.selected=arr.includes(i)?arr.filter(x=>x!==i):[...arr,i];refreshSacrificeChoice();}
   else if(pendingAction?.kind==='sacrifice'&&b.dataset.sacrificeConfirm!==undefined){const action=pendingAction;pendingAction=null;$('stageAction').innerHTML='';advance(play(G,action.index,Math.random,{sacrificeIndices:action.selected}));}
   else if(b.id==='redraw')advance(play(G,-1));
-  else if(b.dataset.i!==undefined){const i=+b.dataset.i,c=CARDS[G.p[0].hand[i]];if(c?.steal)beginStealChoice(i);else if(c&&(c.power||c.specialAttack))beginSacrificeChoice(i);else advance(play(G,i));}
+  else if(b.dataset.i!==undefined){const i=+b.dataset.i,c=CARDS[G.p[0].hand[i]];if(c?.sacrificeDefense){const m=G.p[0];if(!(m.sacrificeDefense||m.hand.length-1<SAC_DEF_COST))beginCostChoice(i);}else if(c&&(c.power||c.specialAttack))beginSacrificeChoice(i);else advance(play(G,i));}
  }
 });
-async function passwordHash(password){
- const bytes=new TextEncoder().encode(password);
- if(globalThis.crypto?.subtle){const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');}
- // file:// 等でWeb Cryptoが使えない場合の簡易フォールバック（暗号学的な保護ではありません）。
- let h=2166136261;for(const b of bytes){h^=b;h=Math.imul(h,16777619);}return 'fallback-'+(h>>>0).toString(16);
-}
-async function authenticate(create){
- const user=$('authName').value.trim(),pass=$('authPass').value;
- $('authMsg').textContent='';
- if(!/^[ぁ-んァ-ヶ一-龠a-zA-Z0-9_-]{2,20}$/.test(user)){ $('authMsg').textContent='ユーザー名は2〜20文字で入力してください。';return; }
- if(pass.length<4){$('authMsg').textContent='パスワードは4文字以上にしてください。';return;}
- let accounts={};try{accounts=JSON.parse(localStorage.getItem('kaishin_accounts')||'{}')}catch{}
- const hash=await passwordHash(pass);
- if(create){if(accounts[user]){$('authMsg').textContent='そのユーザー名はすでに使われています。';return;}accounts[user]=hash;localStorage.setItem('kaishin_accounts',JSON.stringify(accounts));if(!localStorage.getItem('kaishin3:migrated')){const legacy=localStorage.getItem('kaishin3');if(legacy){localStorage.setItem('kaishin3:'+user,legacy);localStorage.setItem('kaishin3:migrated','1');}}}
- else if(accounts[user]!==hash){$('authMsg').textContent='ユーザー名またはパスワードが違います。';return;}
- loadProfile(user);$('authPass').value='';
-}
-$('loginBtn').addEventListener('click',()=>authenticate(false));
-$('registerBtn').addEventListener('click',()=>authenticate(true));
-$('authPass').addEventListener('keydown',e=>{if(e.key==='Enter')authenticate(false)});
-$('logout').addEventListener('click',()=>{store();activeUser=null;token++;G=null;$('app').hidden=true;$('auth').hidden=false;$('authMsg').textContent='ログアウトしました。';});
 function route(){
  const v=['rules','cards','skills'].includes(location.hash.slice(1))?location.hash.slice(1):'play';
  for(const k of ['play','rules','cards','skills'])$('v-'+k).hidden=k!==v;
@@ -707,11 +731,15 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 $('list').innerHTML=Object.keys(CARDS).map(k=>{
- const c=CARDS[k],label=c.t==='heal'?'各巡25%':c.t==='steal'||c.t==='extra'?'1巡に1枚':'1巡に1枚';
+ const c=CARDS[k],label=c.t==='heal'?'各巡25%':'1巡に1枚';
  return `<div class="card ${c.t}" data-card="${k}" data-mark="${TYPE_MARK[c.t]}" tabindex="0">${face(k)}<span class="card-count">${label}</span></div>`;
 }).join('');
-tree();$('app').hidden=true;$('auth').hidden=false;
-})();
+
+/* ===== ローカル保存：サーバー・ログイン・オンライン機能なし ===== */
+tree();
+loadLocal();
+route();
+})();;
 </script>
 
 </body></html>
