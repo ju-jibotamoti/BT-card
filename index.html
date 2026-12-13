@@ -109,7 +109,7 @@ li{margin-bottom:4px}
   </div>
   <section class="side" id="resetPanel">
    <b>転生リセット</b>
-   <p class="meta" id="resetInfo">累計期待ダメージ÷50の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
+   <p class="meta" id="resetInfo">敵を10体倒すと解放。累計期待ダメージ÷50の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
    <div class="row"><span class="meta" id="resetStats"></span><button class="btn main" id="resetRun" disabled>リセット（期待ダメージ不足）</button></div>
   </section>
   <p class="meta" id="record"></p>
@@ -136,7 +136,7 @@ li{margin-bottom:4px}
  <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
  <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき3%減らします。防御力・スキル防御と合算し、軽減率が100%を超えた分は相手へ反射します。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、手札が3枚未満のときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
  <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。クリティカル防御だけは1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
- <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>リセットすると、累計期待ダメージ÷50を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。連勝・バフ・現在の戦闘はリセットされます。ゴールドと習得済みスキルは保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷100がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
+ <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>敵を10体以上倒す（10連勝する）まで転生リセットはできません。条件達成後、累計期待ダメージ÷50を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。連勝・バフ・現在の戦闘はリセットされます。ゴールドと習得済みスキルは保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷100がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
 </section>
 <section id="v-cards" hidden><h2>カード一覧</h2><p class="meta">カテゴリ巡回方式：回復以外の8カテゴリが各巡1枚。回復は各巡25%の確率で追加されます。</p><div class="cards" id="list"></div></section>
 <section id="v-skills" hidden><h2>スキルツリー</h2><p class="num" id="gold"></p><p class="meta">各列を上から順に習得します。すべてのスキルを習得すると、100ゴールドごとに現在の最大HP・攻撃力・防御効果をすべて10%強化できます。強化とゴールドはこのブラウザに保存されます。</p><div class="tree" id="tree"></div></section>
@@ -665,15 +665,15 @@ function expectedDamageTotal(){
  return Math.max(0,runExp+activeExp);
 }
 function updateResetPanel(){
- const exp=expectedDamageTotal(),factor=exp/50,ps=save.permaStats;
- $('resetStats').textContent=`期待ダメージ ${Math.floor(exp).toLocaleString()} ／ 強化倍率 ×${factor.toFixed(2)}　現在：HP ×${ps.hp.toFixed(2)}・攻撃 ×${ps.atk.toFixed(2)}・防御 ×${ps.def.toFixed(2)}`;
- const b=$('resetRun');b.disabled=exp<50;
- b.textContent=exp>=50?`転生リセット（3能力 ×${factor.toFixed(2)}）`:'リセット（期待ダメージ50以上で解放）';
+ const exp=expectedDamageTotal(),factor=exp/50,ps=save.permaStats,wins=Number(save.run?.wins)||0,cleared=wins>=10;
+ $('resetStats').textContent=`撃破数 ${wins} / 10体　｜　期待ダメージ ${Math.floor(exp).toLocaleString()} ／ 強化倍率 ×${factor.toFixed(2)}　現在：HP ×${ps.hp.toFixed(2)}・攻撃 ×${ps.atk.toFixed(2)}・防御 ×${ps.def.toFixed(2)}`;
+ const b=$('resetRun');b.disabled=!cleared||exp<50;
+ b.textContent=!cleared?`転生不可（あと${10-wins}体撃破）`:exp>=50?`転生リセット（3能力 ×${factor.toFixed(2)}）`:'リセット（期待ダメージ50以上で解放）';
 }
 function resetRun(){
- const exp=expectedDamageTotal(),factor=exp/50;
- if(exp<50||!Number.isFinite(factor)||factor<1)return;
- if(!confirm(`期待ダメージ ${Math.floor(exp).toLocaleString()} ÷ 50 = ×${factor.toFixed(2)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝とバフをリセットします。実行しますか？`))return;
+ const exp=expectedDamageTotal(),factor=exp/50,wins=Number(save.run?.wins)||0;
+ if(wins<10||exp<50||!Number.isFinite(factor)||factor<1)return;
+ if(!confirm(`敵を${wins}体撃破済み。\n期待ダメージ ${Math.floor(exp).toLocaleString()} ÷ 50 = ×${factor.toFixed(2)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝とバフをリセットします。実行しますか？`))return;
  for(const k of ['hp','atk','def'])save.permaStats[k]=Number((save.permaStats[k]*factor).toPrecision(12));
  save.run=null;save.G=null;save.resetCount=(save.resetCount||0)+1;
  store();tree();title();
