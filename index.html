@@ -99,7 +99,7 @@ li{margin-bottom:4px}
 <section id="v-play">
  <div id="start">
   <p class="big">鍛えて、<b>勝ち抜く</b>。</p>
-  <p>CPUとの連戦カードゲーム。最初の敵はHP550。勝つとバフを引き継いで次の相手へ進み、敵のHPは勝つたびに増えていきます。</p>
+  <p>CPUとの連戦カードゲーム。最初の敵はHP450。勝つとバフを引き継いで次の相手へ進み、敵のHPは勝つたびに増えていきます。</p>
   <button class="btn main" id="resume" hidden></button>
   <p class="meta" id="warn" hidden>新しく始めると、今の連勝とバフは消えます（ここまでの分はゴールドになります）。始めるならもう一度押してください。</p>
   <div class="levels">
@@ -109,7 +109,7 @@ li{margin-bottom:4px}
   </div>
   <section class="side" id="resetPanel">
    <b>転生リセット</b>
-   <p class="meta" id="resetInfo">初回は敵を50体倒すと解放。2回目以降は敵を10体倒すと解放。累計期待ダメージ÷50の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
+   <p class="meta" id="resetInfo">毎回、敵を50体以上倒し、スキルツリーをすべて習得すると解放。転生するとスキルツリーはすべてリセットされます。累計期待ダメージ÷50の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
    <div class="row"><span class="meta" id="resetStats"></span><button class="btn main" id="resetRun" disabled>リセット（期待ダメージ不足）</button></div>
   </section>
   <p class="meta" id="record"></p>
@@ -130,13 +130,13 @@ li{margin-bottom:4px}
  <div id="cardTip" role="tooltip" aria-hidden="true"><strong class="tip-title"></strong><p class="tip-flavor"></p><p class="tip-effect"></p></div>
 </section>
 <section id="v-rules" hidden>
- <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは550（つよいCPUは660）。敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
+ <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは450（つよいCPUは540）。敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
  <h2>手番とカード補充</h2><p>自分またはCPUの手番が始まるたびに、そのプレイヤーのHPが最大HPの3%回復します（最大HPを超えません）。</p><ul><li>手札7枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。</li></ul>
- <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。同時に、犠牲1枚につき使用時点の最大HPの7.5%（複数枚なら枚数分）のダメージを自分が受けます。最大HPは減少しません。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が5%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が0.5ずつ上がります（上限なし）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
+ <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。同時に、犠牲1枚につき使用時点の最大HPの3%（複数枚なら枚数分）のダメージを自分が受けます。最大HPは減少しません。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が10%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が1.0ずつ上がります（上限なし）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
  <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
- <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき3%減らします。防御力・スキル防御と合算し、軽減率が100%を超えた分は相手へ反射します。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、手札が3枚未満のときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
- <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。クリティカル防御だけは1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「1.1×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
- <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>転生にはスキルツリーをすべて習得する必要があります。初回は敵を50体以上、2回目以降は10体以上倒すと転生できます。条件達成後、累計√(期待ダメージ＋撃破数)を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。連勝・バフ・現在の戦闘はリセットされます。ゴールドと習得済みスキルは保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷100がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
+ <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき5%減らします。防御力・スキル防御と合算し、軽減率が100%を超えた分は相手へ反射します。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、手札が3枚未満のときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
+ <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。クリティカル防御だけは1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
+ <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>転生するには、毎回、敵を50体以上倒し（50連勝）、スキルツリーをすべて習得する必要があります。条件達成後、累計期待ダメージ÷50を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。転生すると連勝・バフ・現在の戦闘に加え、スキルツリーの習得状況もすべてリセットされます。ゴールドは保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷200がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
 </section>
 <section id="v-cards" hidden><h2>カード一覧</h2><p class="meta">カテゴリ巡回方式：回復以外の8カテゴリが各巡1枚。回復は各巡25%の確率で追加されます。</p><div class="cards" id="list"></div></section>
 <section id="v-skills" hidden><h2>スキルツリー</h2><p class="num" id="gold"></p><p class="meta">各列を上から順に習得します。すべてのスキルを習得すると、100ゴールドごとに現在の最大HP・攻撃力・防御効果をすべて10%強化できます。強化とゴールドはこのブラウザに保存されます。</p><div class="tree" id="tree"></div></section>
@@ -153,10 +153,10 @@ const CARDS={
  combo:{n:'連撃',t:'atk',c:2,d:'45ダメージを3回。1回ごとに会心を判定。',power:45,hits:3},
  heavy:{n:'重撃',t:'atk',c:2,d:'180ダメージ。会心率は5%下がる。',power:180,crit:-5},
  pierce:{n:'急所突き',t:'atk',c:2,d:'80ダメージ。この攻撃は会心率+10%。',power:80,crit:10},
- power:{n:'力溜め',t:'buf',c:2,d:'永続で与えるダメージ+5%。上限なし。',buff:'atk'},
- focus:{n:'集中',t:'buf',c:2,d:'永続で会心率+5%。会心率の上限はない。',buff:'crit'},
- edge:{n:'会心の心得',t:'buf',c:2,d:'永続で会心倍率+0.5。上限なし。',buff:'mult'},
- guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-3%。上限なし（軽減は最大95%まで）。',buff:'guard'},
+ power:{n:'力溜め',t:'buf',c:2,d:'永続で与えるダメージ+10%。上限なし。',buff:'atk'},
+ focus:{n:'集中',t:'buf',c:2,d:'永続で会心率+10%。会心率の上限はない。',buff:'crit'},
+ edge:{n:'会心の心得',t:'buf',c:2,d:'永続で会心倍率+1.0。上限なし。',buff:'mult'},
+ guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-5%。上限なし（軽減は最大95%まで）。',buff:'guard'},
  critdef:{n:'クリティカル防御',t:'def',c:1,d:'永続効果：受けるダメージを40%軽減し、軽減した分の50%を相手に返す。',buff:'critdef'},
  sacrificeDefense:{n:'代償防御',t:'def',c:1,d:'使うとき手札を2枚消費する。次に受ける攻撃を必ず完全に防ぐ。防御後のデメリットはない。',sacrificeDefense:true},
  heal:{n:'手当て',t:'heal',c:1,d:'HPを150回復。各巡に25%の確率で追加される。',heal:150},
@@ -213,22 +213,22 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},skills=noSkill(
  G.p[0].defMultiplier=Math.max(1,Number(perma.def)||1);
  G.p[0].max=Math.max(Math.round(HP_MAX*permanentHP),Math.round(run.maxHP||HP_MAX));
  G.p[0].hp=Math.max(1,Math.min(G.p[0].max,Math.round(run.hp??G.p[0].max)));
- const enemyScale=1.1*((Number(run.wins)||0)+1);
- G.p[1].hp=G.p[1].max=Math.round(550*(level===2?1.2:1)*enemyScale);
+ const enemyScale=0.9*((Number(run.wins)||0)+1);
+ G.p[1].hp=G.p[1].max=Math.round(450*(level===2?1.2:1)*enemyScale);
  G.p[1].atkMultiplier=enemyScale;
  return G;
 }
-function critRate(p,c){return Math.max(0,CRIT_BASE+(p.b.crit||0)*5+((c&&c.crit)||0));}
-function critMult(p){return Math.round((CRIT_MULT+p.b.mult*CRIT_STEP+(p.sk?.mult||0)*SKILL_CRIT_STEP)*10)/10;}
+function critRate(p,c){return Math.max(0,CRIT_BASE+(p.b.crit||0)*10+((c&&c.crit)||0));}
+function critMult(p){return Math.round((CRIT_MULT+p.b.mult*1+(p.sk?.mult||0)*SKILL_CRIT_STEP)*10)/10;}
 function hitDamage(me,foe,power,crit){
- let d=power*(1+me.b.atk*0.05)*(1+(me.sk?.atk||0)*0.05)*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0)-(me.st.weak40?0.4:0));
+ let d=power*(1+me.b.atk*0.10)*(1+(me.sk?.atk||0)*0.05)*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0)-(me.st.weak40?0.4:0));
  if(crit)d*=critMult(me);
  if(me.half)d*=0.5;
- d*=(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-((foe.b.guard||0)*0.03+(foe.sk?.def||0)*0.04)*(foe.defMultiplier||1));
+ d*=(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-((foe.b.guard||0)*0.05+(foe.sk?.def||0)*0.04)*(foe.defMultiplier||1));
  return Math.round(d);
 }
 function specialAttackDamage(me,foe,base){
- let d=base*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0)-(me.st.weak40?0.4:0))*(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-((foe.b.guard||0)*0.03+(foe.sk?.def||0)*0.04)*(foe.defMultiplier||1));
+ let d=base*(me.atkMultiplier||1)*(1-(me.st.weak?0.35:0)-(me.st.weak40?0.4:0))*(1+(foe.st.vuln?0.35:0)+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-((foe.b.guard||0)*0.05+(foe.sk?.def||0)*0.04)*(foe.defMultiplier||1));
  return Math.max(0,Math.round(d));
 }
 function reflectDamage(G,sourceIndex,targetIndex,amount,ev){
@@ -247,8 +247,13 @@ function resolveIncoming(G,targetIndex,attackerIndex,damage,ev,meta={}){
   ev.push({k:meta.k||'hit',who:targetIndex,v:0,crit:!!meta.crit,hp:target.hp});
   return 0;
  }
+ // 相手の通常攻撃・特殊攻撃を受けたら特殊防御を使用可能にする。
+ // すでに特殊防御を構えている間は、次の構え直し権を付与しない。
+ if(!target.specialDefense && (meta.k===undefined || meta.k==='hit' || meta.k==='specialHit')){
+  target.specialDefenseReady=true;
+ }
  // 守りの構え・スキル防御・基礎防御を合算。100%を超えた軽減率は超過分を攻撃者へ反射する。
- const reduction=((target.b.guard||0)*0.03+(target.sk?.def||0)*0.04)*(target.defMultiplier||1);
+ const reduction=((target.b.guard||0)*0.05+(target.sk?.def||0)*0.04)*(target.defMultiplier||1);
  if(reduction>0){
   const reflected=Math.round(amount*Math.max(0,reduction-1));
   if(reflected>0)reflectDamage(G,targetIndex,attackerIndex,reflected,ev);
@@ -314,7 +319,7 @@ function play(G,index,r=Math.random,options={}){
   ev.push({k:'card',who,key});
   if(isCostCard)ev.push({k:'costDiscard',who,cards:discarded});
   if(sacrificeCount){
-   const hpCost=Math.round(me.max*0.075*sacrificeCount);
+   const hpCost=Math.round(me.max*0.03*sacrificeCount);
    me.hp=Math.max(0,me.hp-hpCost);
    ev.push({k:'sacrifice',who,count:sacrificeCount,hpCost,max:me.max,hp:me.hp});
    checkWin(G);
@@ -414,7 +419,7 @@ if(save.G?.p)save.G.p.forEach(p=>{
 });
 }
 const store=()=>{try{localStorage.setItem('kaishin3:local',JSON.stringify(save))}catch{}};
-const BL={atk:b=>`与ダメ+${b*5}%`,crit:b=>`会心率+${b*5}%`,mult:b=>`会心倍率+${(b*CRIT_STEP).toFixed(1)}`,guard:b=>`被ダメ-${b*3}%`,critdef:()=>`クリティカル防御（被ダメ-40%・半分反射）`};
+const BL={atk:b=>`与ダメ+${b*10}%`,crit:b=>`会心率+${b*10}%`,mult:b=>`会心倍率+${(b*1).toFixed(1)}`,guard:b=>`被ダメ-${b*5}%`,critdef:()=>`クリティカル防御（被ダメ-40%・半分反射）`};
 const buffs=b=>Object.keys(BL).filter(k=>b[k]).map(k=>BL[k](b[k]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const name=i=>i?'CPU':'あなた';
@@ -556,7 +561,7 @@ async function show(events,t){
   else if(e.k==='redraw'){$('banner').textContent=`${name(e.who)}は手札を入れ替えた`;log($('banner').textContent);ms=600;}
   else if(e.k==='costDiscard'){$('banner').textContent=`${name(e.who)}は手札${e.cards.length}枚を消費`;log(`　消費したカード：${e.cards.map(k=>CARDS[k]?.n||'?').join('、')}`);ms=600;}
   else if(e.k==='extra'){$('banner').textContent=`追加で「${CARDS[e.card].n}」を獲得`;log(`　「${CARDS[e.card].n}」を追加獲得`);ms=500;}
-  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（最大HPの7.5%×${e.count}、HP ${e.hp}/${e.max}）`);ms=650;}
+  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（最大HPの3%×${e.count}、HP ${e.hp}/${e.max}）`);ms=650;}
   else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');ms=700;}
   else if(['hit','poison','reflect','specialHit'].includes(e.k)){
    if(e.k==='poison')$('banner').textContent=`${name(e.who)}に毒ダメージ`;
@@ -605,7 +610,7 @@ function finish(){
  if(G.winner===null||G.done)return;
  G.done=true;const run=save.run;run.exp+=G.exp;
  if(G.winner===0){run.wins++;run.buffs={...G.p[0].b};run.maxHP=G.p[0].max;const heal=Math.round(G.p[0].max*0.20);run.hp=Math.min(run.maxHP,G.p[0].hp+heal);run.lastCarryHeal=run.hp-G.p[0].hp;save.bestWins=Math.max(save.bestWins,run.wins);}
- else{G.over={wins:run.wins,score:Math.round(run.exp/100)};save.bestScore=Math.max(save.bestScore,G.over.score);save.gold+=G.over.score;tree();}
+ else{G.over={wins:run.wins,score:Math.round(run.exp/200)};save.bestScore=Math.max(save.bestScore,G.over.score);save.gold+=G.over.score;tree();}
 }
 function persist(){save.G=G;store();}
 async function advance(events){
@@ -652,7 +657,7 @@ function tree(){
  $('tree').innerHTML=branches+upgrade;
 }
 function begin(level){
- if(alive()){const g=Math.round((save.run.exp+(save.G&&!save.G.done?save.G.exp:0))/100);save.gold+=g;save.G=null;tree();}
+ if(alive()){const g=Math.round((save.run.exp+(save.G&&!save.G.done?save.G.exp:0))/200);save.gold+=g;save.G=null;tree();}
  const baseHP=Math.round(HP_MAX*save.permaStats.hp);
  save.run={level,wins:0,buffs:noBuff(),exp:0,hp:baseHP,maxHP:baseHP};battle();}
 const alive=()=>save.run&&!(save.G&&save.G.done&&save.G.winner===1);
@@ -665,19 +670,19 @@ function expectedDamageTotal(){
  return Math.max(0,runExp+activeExp);
 }
 function updateResetPanel(){
- const exp=expectedDamageTotal(),wins=Number(save.run?.wins)||0,factor=Math.sqrt(exp+wins),ps=save.permaStats;
- const required=(Number(save.resetCount)||0)===0?50:10,cleared=wins>=required,skillsReady=allSkillsComplete();
- $('resetStats').textContent=`撃破数 ${wins} / ${required}体　｜　スキルツリー ${skillsReady?'全解除済み':'未解除'}　｜　期待ダメージ ${Math.floor(exp).toLocaleString()} ／ 強化倍率 ×${factor.toFixed(3)}　現在：HP ×${ps.hp.toFixed(2)}・攻撃 ×${ps.atk.toFixed(2)}・防御 ×${ps.def.toFixed(2)}`;
- const b=$('resetRun');b.disabled=!cleared||!skillsReady;
- b.textContent=!skillsReady?'転生不可（スキルツリー全解除が必要）':!cleared?`転生不可（あと${required-wins}体撃破）`:`転生リセット（3能力 ×${factor.toFixed(3)}）`;
+ const exp=expectedDamageTotal(),factor=exp/50,ps=save.permaStats,wins=Number(save.run?.wins)||0;
+ const required=50,cleared=wins>=required,skillsReady=allSkillsComplete();
+ $('resetStats').textContent=`撃破数 ${wins} / ${required}体　｜　スキルツリー ${skillsReady?'全突破済み':'未完成'}　｜　期待ダメージ ${Math.floor(exp).toLocaleString()} ／ 強化倍率 ×${factor.toFixed(2)}　現在：HP ×${ps.hp.toFixed(2)}・攻撃 ×${ps.atk.toFixed(2)}・防御 ×${ps.def.toFixed(2)}`;
+ const b=$('resetRun');b.disabled=!cleared||!skillsReady||exp<50;
+ b.textContent=!cleared?`転生不可（あと${required-wins}体撃破）`:!skillsReady?'転生不可（スキルツリー全突破が必要）':exp>=50?`転生リセット（3能力 ×${factor.toFixed(2)}）`:'リセット（期待ダメージ50以上で解放）';
 }
 function resetRun(){
- const exp=expectedDamageTotal(),wins=Number(save.run?.wins)||0,factor=Math.sqrt(exp+wins);
- const required=(Number(save.resetCount)||0)===0?50:10;
- if(!allSkillsComplete()||wins<required||!Number.isFinite(factor)||factor<1)return;
- if(!confirm(`敵を${wins}体撃破済み、スキルツリー全解除済み。\n倍率 = √(期待ダメージ ${Math.floor(exp).toLocaleString()} + 撃破数 ${wins}) = ×${factor.toFixed(3)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝とバフをリセットします。実行しますか？`))return;
+ const exp=expectedDamageTotal(),factor=exp/50,wins=Number(save.run?.wins)||0;
+ const required=50;
+ if(wins<required||!allSkillsComplete()||exp<50||!Number.isFinite(factor)||factor<1)return;
+ if(!confirm(`敵を${wins}体撃破済み・スキルツリー全突破済み。\n期待ダメージ ${Math.floor(exp).toLocaleString()} ÷ 50 = ×${factor.toFixed(2)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝・バフ・スキルツリーをすべてリセットします。ゴールドは保持されます。実行しますか？`))return;
  for(const k of ['hp','atk','def'])save.permaStats[k]=Number((save.permaStats[k]*factor).toPrecision(12));
- save.run=null;save.G=null;save.resetCount=(save.resetCount||0)+1;
+ save.run=null;save.G=null;save.skills=noSkill();save.resetCount=(save.resetCount||0)+1;
  store();tree();title();
 }
 function title(){token++;G=null;busy=false;confirmLevel=null;$('start').hidden=false;$('game').hidden=true;$('warn').hidden=true;
@@ -699,7 +704,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.level){const l=+b.dataset.level;
   if(alive()&&confirmLevel!==l){confirmLevel=l;$('warn').hidden=false;}else begin(l);}
- else if(b.dataset.skill){const k=b.dataset.skill,cost=COSTS[save.skills[k]||0];if((save.skills[k]||0)<COSTS.length&&save.gold>=cost){save.gold-=cost;save.skills[k]=(save.skills[k]||0)+1;store();tree();updateResetPanel();}}
+ else if(b.dataset.skill){const k=b.dataset.skill,cost=COSTS[save.skills[k]||0];if((save.skills[k]||0)<COSTS.length&&save.gold>=cost){save.gold-=cost;save.skills[k]=(save.skills[k]||0)+1;store();tree();}}
  else if(b.dataset.stat==='all'&&allSkillsComplete()&&save.gold>=100){
   save.gold-=100;
   for(const k of ['hp','atk','def'])save.permaStats[k]=Number((save.permaStats[k]*1.1).toFixed(8));
