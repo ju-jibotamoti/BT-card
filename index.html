@@ -467,7 +467,7 @@ function side(i){
  $('s'+i).innerHTML=`<div class="row"><b>${name(i)}${i?`（${LV[G.level]}・${save.run.wins+(G.done&&!G.winner?0:1)}戦目）`:''}</b><span class="num hp-value">HP ${Math.ceil(shown)} / ${p.max}</span></div>
  <div class="bar hp-bar ${shown/p.max<.3?'low':''}"><i style="width:${shown/p.max*100}%"></i></div>
  <div class="bar spd"><i style="width:${Math.min(100,p.gauge)}%"></i></div>
- <div class="row meta"><span>速力 ${p.gauge} / 100</span><span>会心率 ${critRate(p)}%・${critMult(p)}倍</span></div>${i===0?`<div class="bar lvl"><i style="width:${Math.min(100,save.xp/xpNeed(save.level)*100)}%"></i></div><div class="row meta"><span>Lv${save.level}</span><span>経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}</span></div>`:''}${i===0?`<div class="bar lv"><i style="width:${Math.min(100,save.xp/xpNeed(save.level)*100)}%"></i></div><div class="meta">Lv${save.level}　経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}</div>`:''}<div class="chips">${chips}</div>`;
+ <div class="row meta"><span>速力 ${p.gauge} / 100</span><span>会心率 ${critRate(p)}%・${critMult(p)}倍</span></div>${i===0?`<div class="bar lvl"><i style="width:${Math.min(100,save.xp/xpNeed(save.level)*100)}%"></i></div><div class="row meta"><span>Lv${save.level}</span><span>経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}</span></div>`:''}<div class="chips">${chips}</div>`;
 }
 function updateHP(i,value){
  displayHP[i]=Math.max(0,Math.min(G.p[i].max,value));
