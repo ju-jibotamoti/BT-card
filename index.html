@@ -34,6 +34,8 @@ button{font:inherit;cursor:pointer}
 .bar{height:12px;background:#0c1628;border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--good)}.bar.hp-bar i{transition:width .72s cubic-bezier(.2,.75,.25,1)}
 .bar.low i{background:var(--shu)}
+.bar.lv{height:6px}.bar.lv i{background:#4cd964;transition:width .4s}
+.bar.lvl{height:6px}.bar.lvl i{background:#3ddc84;transition:width .4s}
 .bar.spd{height:6px}.bar.spd i{transition:width .4s}.bar.spd i{background:#59c8e0}
 .meta{font-size:12px;color:var(--dim)}
 .chips{display:flex;gap:4px;flex-wrap:wrap;min-height:22px}
@@ -109,7 +111,7 @@ li{margin-bottom:4px}
   </div>
   <section class="side" id="resetPanel">
    <b>転生リセット</b>
-   <p class="meta" id="resetInfo">毎回、敵を50体以上倒し、スキルツリーをすべて習得すると解放。転生するとスキルツリーはすべてリセットされます。累計期待ダメージ÷50の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
+   <p class="meta" id="resetInfo">毎回、敵を50体以上倒し、スキルツリーをすべて習得すると解放。転生するとスキルツリーはすべてリセットされます。累計期待ダメージ÷50×（√レベル＋撃破数÷100）の倍率で、最大HP・基礎攻撃力・基礎防御を強化して最初からやり直します。</p>
    <div class="row"><span class="meta" id="resetStats"></span><button class="btn main" id="resetRun" disabled>リセット（期待ダメージ不足）</button></div>
   </section>
   <p class="meta" id="record"></p>
@@ -136,7 +138,7 @@ li{margin-bottom:4px}
  <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
  <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき5%減らします。防御力・スキル防御と合算し、軽減率が100%を超えた分は相手へ反射します。</li><li>「クリティカル防御」は受けるダメージを40%減らし、減らした分の50%を相手に返します。永続効果で、重ねがけはできません。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、手札が3枚未満のときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
  <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。クリティカル防御だけは1回習得すると有効です。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
- <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>転生するには、毎回、敵を50体以上倒し（50連勝）、スキルツリーをすべて習得する必要があります。条件達成後、累計期待ダメージ÷50を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。転生すると連勝・バフ・現在の戦闘に加え、スキルツリーの習得状況もすべてリセットされます。ゴールドは保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷200がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
+ <h2>デバフ</h2><p>デバフは書かれた手番の数だけ続きます。重ねがけはできず、使い直すと長さが元に戻ります。</p><h2>転生リセット</h2><p>転生するには、毎回、敵を50体以上倒し（50連勝）、スキルツリーをすべて習得する必要があります。条件達成後、累計期待ダメージ÷50 ×（√レベル＋撃破数÷100）を倍率として、最大HP・基礎攻撃力・基礎防御がそれぞれ乗算で強化されます。転生すると連勝・バフ・現在の戦闘に加え、スキルツリーの習得状況もすべてリセットされます。ゴールドは保持されます。</p><h2>レベル</h2><p>敵を倒すと経験値（20×現在の連勝数）を得ます。レベルアップに必要な経験値は「100×現在のレベル」です。レベル1つにつき、最大HP+0.2%・攻撃力+0.5%・受けるダメージ+0.3%（デメリット）になります。レベルは転生しても保持されます。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷200がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、100ゴールドごとに最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
 </section>
 <section id="v-cards" hidden><h2>カード一覧</h2><p class="meta">カテゴリ巡回方式：回復以外の8カテゴリが各巡1枚。回復は各巡25%の確率で追加されます。</p><div class="cards" id="list"></div></section>
 <section id="v-skills" hidden><h2>スキルツリー</h2><p class="num" id="gold"></p><p class="meta">各列を上から順に習得します。すべてのスキルを習得すると、100ゴールドごとに現在の最大HP・攻撃力・防御効果をすべて10%強化できます。強化とゴールドはこのブラウザに保存されます。</p><div class="tree" id="tree"></div></section>
@@ -183,6 +185,8 @@ const BUFF_MAX={atk:Infinity,crit:Infinity,mult:Infinity,guard:Infinity,critdef:
 const noBuff=()=>({atk:0,crit:0,mult:0,guard:0,critdef:0});
 const SKILLS={atk:{n:'与ダメージ',txt:l=>`与ダメ+${l*5}%`},mult:{n:'会心ダメージ',txt:l=>`会心倍率+${(l*SKILL_CRIT_STEP).toFixed(1)}`},def:{n:'防御',txt:l=>`被ダメ-${l*4}%`}};
 const COSTS=[20,40,70,110,160];
+const lvHP=l=>1+0.002*l, lvAtk=l=>1+0.005*l, lvTaken=l=>1+0.003*l;
+const xpNeed=l=>100*l, xpGain=k=>20*k;
 const noSkill=()=>({atk:0,mult:0,def:0});
 
 function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -209,9 +213,11 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},skills=noSkill(
  G.p[0].b={...noBuff(),...run.buffs};
  G.p[0].sk={...skills};
  const permanentHP=Math.max(1,Number(perma.hp)||1);
- G.p[0].atkMultiplier=Math.max(1,Number(perma.atk)||1);
+ const lv=Math.max(1,Number(perma.lv)||1);
+ G.p[0].atkMultiplier=Math.max(1,Number(perma.atk)||1)*lvAtk(lv);
+ G.p[0].takenMult=lvTaken(lv);
  G.p[0].defMultiplier=Math.max(1,Number(perma.def)||1);
- G.p[0].max=Math.max(Math.round(HP_MAX*permanentHP),Math.round(run.maxHP||HP_MAX));
+ G.p[0].max=Math.max(Math.round(HP_MAX*permanentHP*lvHP(lv)),Math.round(run.maxHP||HP_MAX));
  G.p[0].hp=Math.max(1,Math.min(G.p[0].max,Math.round(run.hp??G.p[0].max)));
  const enemyScale=0.9*((Number(run.wins)||0)+1);
  G.p[1].hp=G.p[1].max=Math.round(450*(level===2?1.2:1)*enemyScale);
@@ -240,7 +246,7 @@ function reflectDamage(G,sourceIndex,targetIndex,amount,ev){
  return true;
 }
 function resolveIncoming(G,targetIndex,attackerIndex,damage,ev,meta={}){
- const target=G.p[targetIndex];let amount=Math.max(0,Math.round(damage));
+ const target=G.p[targetIndex];let amount=Math.max(0,Math.round(damage*(target.takenMult||1)));
  if(target.sacrificeDefense){
   target.sacrificeDefense=false;
   ev.push({k:'sacrificeDefenseUsed',who:targetIndex,attacker:attackerIndex});
@@ -320,9 +326,8 @@ function play(G,index,r=Math.random,options={}){
   if(isCostCard)ev.push({k:'costDiscard',who,cards:discarded});
   if(sacrificeCount){
    const hpCost=Math.round(me.max*0.03*sacrificeCount);
-   me.hp=Math.max(0,me.hp-hpCost);
+   me.hp=Math.max(1,me.hp-hpCost);
    ev.push({k:'sacrifice',who,count:sacrificeCount,hpCost,max:me.max,hp:me.hp});
-   checkWin(G);
   }
   if(c.power)for(let i=0;i<(c.hits||1)&&G.winner===null;i++){
    const q=Math.min(1,critRate(me,c)/100),powered=c.power*damageFactor;if(who===0)G.exp+=hitDamage(me,foe,powered,false)*(1-q)+hitDamage(me,foe,powered,true)*q;
@@ -391,8 +396,8 @@ function cpuChoose(G,level,r=Math.random){
 const $=id=>document.getElementById(id);
 const LV=['よわい','ふつう','つよい'];
 let G=null,busy=false,token=0,logs=[],displayHP=[HP_MAX,550],pileSignature=null,pendingAction=null;
-let save={run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1}},confirmLevel=null,activeUser='local';
-const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1}});
+let save={run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1},level:1,xp:0},confirmLevel=null,activeUser='local';
+const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1},level:1,xp:0});
 function loadLocal(){
  activeUser='local';save=blankSave();
  try{
@@ -403,6 +408,7 @@ function loadLocal(){
  normalizeSave();$('app').hidden=false;title();
 }
 function normalizeSave(){
+save.level=Math.max(1,Math.floor(Number(save.level))||1);save.xp=Math.max(0,Number(save.xp)||0);
 save.permaStats={hp:1,atk:1,def:1,...(save.permaStats||{})};
 for(const k of ['hp','atk','def']){const n=Number(save.permaStats[k]);save.permaStats[k]=Number.isFinite(n)&&n>=1?n:1;}
 save.skills={...noSkill(),...(save.skills||{})};
@@ -419,6 +425,7 @@ if(save.G?.p)save.G.p.forEach(p=>{
 });
 }
 const store=()=>{try{localStorage.setItem('kaishin3:local',JSON.stringify(save))}catch{}};
+const resetFactor=()=>expectedDamageTotal()/50*(Math.sqrt(save.level)+(Number(save.run?.wins)||0)/100);
 const BL={atk:b=>`与ダメ+${b*10}%`,crit:b=>`会心率+${b*10}%`,mult:b=>`会心倍率+${(b*1).toFixed(1)}`,guard:b=>`被ダメ-${b*5}%`,critdef:()=>`クリティカル防御（被ダメ-40%・半分反射）`};
 const buffs=b=>Object.keys(BL).filter(k=>b[k]).map(k=>BL[k](b[k]));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -457,10 +464,10 @@ function side(i){
  const p=G.p[i],shown=Math.max(0,Math.min(p.max,displayHP[i]??p.hp));
  const chips=Object.entries(p.st).map(([k,s])=>`<span class="chip ${STATUS[k][1]}">${STATUS[k][0]} あと${s.turns}</span>`).join('')+(i===0&&p.atkMultiplier>1?`<span class="chip good">永久攻撃力×${p.atkMultiplier.toFixed(2)}</span>`:'')+(i===0&&p.defMultiplier>1?`<span class="chip good">永久防御効果×${p.defMultiplier.toFixed(2)}</span>`:'')+(p.sk?.atk?[`スキル 与ダメ+${p.sk.atk*5}%`]:[]).concat(p.sk?.def?[`スキル 被ダメ-${p.sk.def*4}%`]:[],buffs(p.b)).map(t=>`<span class="chip good">${t}</span>`).join('')+(p.specialDefenseReady?'<span class="chip good">特殊防御：使用可能</span>':'')+(p.specialDefense?'<span class="chip good">特殊防御：発動待機</span>':'')+(p.sacrificeDefense?'<span class="chip good">代償防御：次の攻撃を完全防御</span>':'')+(p.half?'<span class="chip bad">次の攻撃1/2</span>':'');
  $('s'+i).className='side'+(G.turn===i&&G.winner===null?' active':'');
- $('s'+i).innerHTML=`<div class="row"><b>${name(i)}${i?`（${LV[G.level]}・${save.run.wins+(G.done&&!G.winner?0:1)}戦目）`:''}</b><span class="num hp-value">HP ${Math.ceil(shown)} / ${p.max}</span></div>
+ $('s'+i).innerHTML=`<div class="row"><b>${name(i)}${i?'':` Lv${save.level}`}${i?`（${LV[G.level]}・${save.run.wins+(G.done&&!G.winner?0:1)}戦目）`:''}</b><span class="num hp-value">HP ${Math.ceil(shown)} / ${p.max}</span></div>
  <div class="bar hp-bar ${shown/p.max<.3?'low':''}"><i style="width:${shown/p.max*100}%"></i></div>
  <div class="bar spd"><i style="width:${Math.min(100,p.gauge)}%"></i></div>
- <div class="row meta"><span>速力 ${p.gauge} / 100</span><span>会心率 ${critRate(p)}%・${critMult(p)}倍</span></div><div class="chips">${chips}</div>`;
+ <div class="row meta"><span>速力 ${p.gauge} / 100</span><span>会心率 ${critRate(p)}%・${critMult(p)}倍</span></div>${i===0?`<div class="bar lvl"><i style="width:${Math.min(100,save.xp/xpNeed(save.level)*100)}%"></i></div><div class="row meta"><span>Lv${save.level}</span><span>経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}</span></div>`:''}${i===0?`<div class="bar lv"><i style="width:${Math.min(100,save.xp/xpNeed(save.level)*100)}%"></i></div><div class="meta">Lv${save.level}　経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}</div>`:''}<div class="chips">${chips}</div>`;
 }
 function updateHP(i,value){
  displayHP[i]=Math.max(0,Math.min(G.p[i].max,value));
@@ -561,7 +568,7 @@ async function show(events,t){
   else if(e.k==='redraw'){$('banner').textContent=`${name(e.who)}は手札を入れ替えた`;log($('banner').textContent);ms=600;}
   else if(e.k==='costDiscard'){$('banner').textContent=`${name(e.who)}は手札${e.cards.length}枚を消費`;log(`　消費したカード：${e.cards.map(k=>CARDS[k]?.n||'?').join('、')}`);ms=600;}
   else if(e.k==='extra'){$('banner').textContent=`追加で「${CARDS[e.card].n}」を獲得`;log(`　「${CARDS[e.card].n}」を追加獲得`);ms=500;}
-  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（最大HPの3%×${e.count}、HP ${e.hp}/${e.max}）`);ms=650;}
+  else if(e.k==='sacrifice'){$('banner').textContent=`カード${e.count}枚を犠牲にして火力上昇！`;log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${1.5+e.count}。自身に${e.hpCost}ダメージ（最大HPの3%×${e.count}、HP ${e.hp}/${e.max}）`);hpChange={who:e.who,hp:e.hp,duration:500};ms=650;}
   else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');ms=700;}
   else if(['hit','poison','reflect','specialHit'].includes(e.k)){
    if(e.k==='poison')$('banner').textContent=`${name(e.who)}に毒ダメージ`;
@@ -609,7 +616,10 @@ function refreshSacrificeChoice(){
 function finish(){
  if(G.winner===null||G.done)return;
  G.done=true;const run=save.run;run.exp+=G.exp;
- if(G.winner===0){run.wins++;run.buffs={...G.p[0].b};run.maxHP=G.p[0].max;const heal=Math.round(G.p[0].max*0.20);run.hp=Math.min(run.maxHP,G.p[0].hp+heal);run.lastCarryHeal=run.hp-G.p[0].hp;save.bestWins=Math.max(save.bestWins,run.wins);}
+ if(G.winner===0){run.wins++;run.buffs={...G.p[0].b};run.maxHP=G.p[0].max;const heal=Math.round(G.p[0].max*0.20);run.hp=Math.min(run.maxHP,G.p[0].hp+heal);run.lastCarryHeal=run.hp-G.p[0].hp;save.bestWins=Math.max(save.bestWins,run.wins);
+  const gain=xpGain(run.wins);save.xp+=gain;let ups=0;
+  while(save.xp>=xpNeed(save.level)){save.xp-=xpNeed(save.level);save.level++;ups++;}
+  run.lastXpMsg=`経験値 +${gain}`+(ups?`　レベルアップ！ Lv${save.level}（体力+${(0.2*save.level).toFixed(1)}%・攻撃+${(0.5*save.level).toFixed(1)}%・被ダメ+${(0.3*save.level).toFixed(1)}%）`:`（次のレベルまで ${xpNeed(save.level)-save.xp}）`);}
  else{G.over={wins:run.wins,score:Math.round(run.exp/200)};save.bestScore=Math.max(save.bestScore,G.over.score);save.gold+=G.over.score;tree();}
 }
 function persist(){save.G=G;store();}
@@ -631,8 +641,8 @@ async function advance(events){
 }
 function enter(){token++;$('start').hidden=true;$('game').hidden=false;$('stageAction').innerHTML='';}
 function battle(){
- pileSignature=null;enter();G=newGame(save.run.level,Math.random,save.run,save.skills,save.permaStats);displayHP=G.p.map(p=>p.hp);logs=[];$('stageAction').innerHTML='';
- $('banner').textContent=G.turn?'CPUが先攻':'あなたが先攻';if((save.run.wins||0)>0&&save.run.lastCarryHeal){log(`前戦の勝利でHPを${save.run.lastCarryHeal}回復して引き継いだ`);save.run.lastCarryHeal=0;}log($('banner').textContent);
+ pileSignature=null;enter();G=newGame(save.run.level,Math.random,save.run,save.skills,{...save.permaStats,lv:save.level});displayHP=G.p.map(p=>p.hp);logs=[];$('stageAction').innerHTML='';
+ $('banner').textContent=G.turn?'CPUが先攻':'あなたが先攻';if((save.run.wins||0)>0&&save.run.lastCarryHeal){log(`前戦の勝利でHPを${save.run.lastCarryHeal}回復して引き継いだ`);save.run.lastCarryHeal=0;}log($('banner').textContent);if(save.run.lastXpMsg){log(save.run.lastXpMsg);save.run.lastXpMsg='';}
  const ev=startTurn(G);persist();advance(ev);
 }
 function allSkillsComplete(){return Object.keys(SKILLS).every(k=>(save.skills[k]||0)>=COSTS.length);}
@@ -658,7 +668,7 @@ function tree(){
 }
 function begin(level){
  if(alive()){const g=Math.round((save.run.exp+(save.G&&!save.G.done?save.G.exp:0))/200);save.gold+=g;save.G=null;tree();}
- const baseHP=Math.round(HP_MAX*save.permaStats.hp);
+ const baseHP=Math.round(HP_MAX*save.permaStats.hp*lvHP(save.level));
  save.run={level,wins:0,buffs:noBuff(),exp:0,hp:baseHP,maxHP:baseHP};battle();}
 const alive=()=>save.run&&!(save.G&&save.G.done&&save.G.winner===1);
 function resume(){
@@ -670,24 +680,24 @@ function expectedDamageTotal(){
  return Math.max(0,runExp+activeExp);
 }
 function updateResetPanel(){
- const exp=expectedDamageTotal(),factor=exp/50,ps=save.permaStats,wins=Number(save.run?.wins)||0;
+ const exp=expectedDamageTotal(),factor=resetFactor(),ps=save.permaStats,wins=Number(save.run?.wins)||0;
  const required=50,cleared=wins>=required,skillsReady=allSkillsComplete();
  $('resetStats').textContent=`撃破数 ${wins} / ${required}体　｜　スキルツリー ${skillsReady?'全突破済み':'未完成'}　｜　期待ダメージ ${Math.floor(exp).toLocaleString()} ／ 強化倍率 ×${factor.toFixed(2)}　現在：HP ×${ps.hp.toFixed(2)}・攻撃 ×${ps.atk.toFixed(2)}・防御 ×${ps.def.toFixed(2)}`;
  const b=$('resetRun');b.disabled=!cleared||!skillsReady||exp<50;
  b.textContent=!cleared?`転生不可（あと${required-wins}体撃破）`:!skillsReady?'転生不可（スキルツリー全突破が必要）':exp>=50?`転生リセット（3能力 ×${factor.toFixed(2)}）`:'リセット（期待ダメージ50以上で解放）';
 }
 function resetRun(){
- const exp=expectedDamageTotal(),factor=exp/50,wins=Number(save.run?.wins)||0;
+ const exp=expectedDamageTotal(),factor=resetFactor(),wins=Number(save.run?.wins)||0;
  const required=50;
  if(wins<required||!allSkillsComplete()||exp<50||!Number.isFinite(factor)||factor<1)return;
- if(!confirm(`敵を${wins}体撃破済み・スキルツリー全突破済み。\n期待ダメージ ${Math.floor(exp).toLocaleString()} ÷ 50 = ×${factor.toFixed(2)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝・バフ・スキルツリーをすべてリセットします。ゴールドは保持されます。実行しますか？`))return;
+ if(!confirm(`敵を${wins}体撃破済み・スキルツリー全突破済み。\n期待ダメージ ${Math.floor(exp).toLocaleString()} ÷ 50 ×（√Lv${save.level} + 撃破${wins}÷100） = ×${factor.toFixed(2)}\n最大HP・基礎攻撃力・基礎防御をこの倍率で強化し、連勝・バフ・スキルツリーをすべてリセットします。ゴールドは保持されます。実行しますか？`))return;
  for(const k of ['hp','atk','def'])save.permaStats[k]=Number((save.permaStats[k]*factor).toPrecision(12));
  save.run=null;save.G=null;save.skills=noSkill();save.resetCount=(save.resetCount||0)+1;
  store();tree();title();
 }
 function title(){token++;G=null;busy=false;confirmLevel=null;$('start').hidden=false;$('game').hidden=true;$('warn').hidden=true;
  $('resume').hidden=!alive();if(alive())$('resume').textContent=`つづきから（${LV[save.run.level]}・${save.run.wins}連勝中）`;
- $('record').textContent=save.bestWins||save.bestScore?`このブラウザの最高記録：${save.bestWins}連勝／1回の獲得 ${save.bestScore}ゴールド`:'';updateResetPanel();}
+ $('record').textContent=`Lv${save.level}（経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}）`+(save.bestWins||save.bestScore?`　最高記録：${save.bestWins}連勝／1回の獲得 ${save.bestScore}ゴールド`:'');updateResetPanel();}
 
 document.addEventListener('keydown',e=>{
  if((e.key==='s'||e.key==='S')&&pendingAction?.kind==='sacrifice'&&G&&!busy&&G.turn===0&&G.winner===null){
@@ -711,7 +721,7 @@ document.addEventListener('click',e=>{
   const p=G?.p?.[0];
   if(p){
    const add=Math.max(1,Math.round(p.max*0.1));p.max+=add;p.hp=Math.min(p.max,p.hp+add);displayHP[0]=p.hp;
-   p.atkMultiplier=save.permaStats.atk;p.defMultiplier=save.permaStats.def;
+   p.atkMultiplier=save.permaStats.atk*lvAtk(save.level);p.defMultiplier=save.permaStats.def;
    if(save.run){save.run.maxHP=p.max;save.run.hp=p.hp;}
    persist();
   }
