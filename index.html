@@ -111,6 +111,8 @@ li{margin-bottom:4px}
    <button class="btn" data-level="2"><strong>つよい</strong><small>CPUは最善手を狙い、HPも2割多い</small></button>
   </div>
   <p class="meta" id="record"></p>
+  <button class="btn" id="rebirth" hidden>転生（レベルをLv1に戻す）</button>
+  <p class="meta" id="rebirthWarn" hidden>レベルによるバフ・デメリットがすべてリセットされます（極限強化・スキル・ゴールドは残ります）。進行中の連勝があれば終了し、ゴールドに換算されます。実行するならもう一度押してください。</p>
  </div>
  <div id="game" hidden class="wrap">
   <div class="side" id="s1"></div>
@@ -397,7 +399,6 @@ function cpuChoose(G,level,r=Math.random){
 const $=id=>document.getElementById(id);
 const LV=['よわい','ふつう','つよい'];
 let G=null,busy=false,token=0,logs=[],displayHP=[HP_MAX,550],pileSignature=null,pendingAction=null;
-let resetArmed=false;
 let save={run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1},extremeCount:0,level:1,xp:0},confirmLevel=null,activeUser='local';
 const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:0,skills:noSkill(),permaStats:{hp:1,atk:1,def:1},extremeCount:0,level:1,xp:0});
 function loadLocal(){
@@ -691,24 +692,20 @@ function tree(){
  }else{
   upgrade=`<p class="meta" style="grid-column:1/-1">スキルツリーをすべて習得すると、次の極限強化回数×0.5Gで体力・攻撃力・防御力をさらに強化できます。</p>`;
  }
- const cnt=Number(save.extremeCount)||0;
- let resetUi='';
- if(cnt>0){
-  let refund=0;for(let i=1;i<=cnt;i++)refund+=i*0.5;
-  resetUi=`<section class="perma-upgrades"><h3>極限強化のリセット</h3><p>極限強化（${cnt}回）を0回に戻し、最大体力・攻撃力・防御効果を元の倍率（×1.00）に戻します。使ったゴールド ${refund.toFixed(1)}G は返ってきます。スキルツリーは変わりません。</p><button class="btn main" data-stat="reset">${resetArmed?'本当にリセットする（もう一度押す）':'極限強化をリセット'}</button>${resetArmed?' <button class="btn" data-stat="resetCancel">やめる</button>':''}</section>`;
- }
- $('tree').innerHTML=branches+upgrade+resetUi;
+ $('tree').innerHTML=branches+upgrade;
 }
 function begin(level){
  if(alive()){const g=Math.round((save.run.exp+(save.G&&!save.G.done?save.G.exp:0))/200);save.gold+=g;save.G=null;tree();}
  const baseHP=Math.round(HP_MAX*save.permaStats.hp*lvHP(save.level));
  save.run={level,wins:0,buffs:noBuff(),exp:0,hp:baseHP,maxHP:baseHP};battle();}
+let rebirthConfirm=false;
 const alive=()=>save.run&&!(save.G&&save.G.done&&save.G.winner===1);
 function resume(){
  if(save.G?.done&&save.G.winner===0&&save.run?.pendingCarry){enter();G=save.G;displayHP=G.p.map(p=>p.hp);logs=[];render();renderCarryChoice();return;}
  if(save.G&&!save.G.done){pileSignature=null;enter();G=save.G;G.playedCards=G.playedCards||[];displayHP=G.p.map(p=>p.hp);logs=[];renderPile();advance([]);}else battle();
 }
 function title(){token++;G=null;busy=false;confirmLevel=null;$('start').hidden=false;$('game').hidden=true;$('warn').hidden=true;
+ $('rebirth').hidden=save.level<=1&&save.xp<=0;$('rebirthWarn').hidden=true;rebirthConfirm=false;
  $('resume').hidden=!alive();if(alive())$('resume').textContent=`つづきから（${LV[save.run.level]}・${save.run.wins}連勝中）`;
  $('record').textContent=`Lv${save.level}（経験値 ${Math.floor(save.xp)} / ${xpNeed(save.level)}）`+(save.bestWins||save.bestScore?`　最高記録：${save.bestWins}連勝／1回の獲得 ${save.bestScore}ゴールド`:'');}
 
@@ -728,16 +725,6 @@ document.addEventListener('click',e=>{
  if(b.dataset.level){const l=+b.dataset.level;
   if(alive()&&confirmLevel!==l){confirmLevel=l;$('warn').hidden=false;}else begin(l);}
  else if(b.dataset.skill){const k=b.dataset.skill,cost=COSTS[save.skills[k]||0];if((save.skills[k]||0)<COSTS.length&&save.gold>=cost){save.gold-=cost;save.skills[k]=(save.skills[k]||0)+1;store();tree();}}
- else if(b.dataset.stat==='resetCancel'){resetArmed=false;tree();}
- else if(b.dataset.stat==='reset'){
-  if(!resetArmed){resetArmed=true;tree();return;}
-  const cnt=Number(save.extremeCount)||0;let refund=0;for(let i=1;i<=cnt;i++)refund+=i*0.5;
-  save.gold=Math.round((save.gold+refund)*10)/10;save.extremeCount=0;save.permaStats={hp:1,atk:1,def:1};resetArmed=false;
-  const base=Math.round(HP_MAX*lvHP(save.level));
-  if(save.run){save.run.maxHP=Math.min(save.run.maxHP||base,base);save.run.hp=Math.min(save.run.hp||base,save.run.maxHP);}
-  if(G&&!G.done&&G.p?.[0]){const p=G.p[0];p.atkMultiplier=lvAtk(save.level);p.defMultiplier=1;p.max=Math.min(p.max,base);p.hp=Math.min(p.hp,p.max);displayHP[0]=p.hp;if(save.run){save.run.maxHP=p.max;save.run.hp=p.hp;}persist();}
-  store();tree();
- }
  else if(b.dataset.stat==='all'&&allSkillsComplete()&&save.gold>=((Number(save.extremeCount)||0)+1)*0.5){
   const upgradeCost=((Number(save.extremeCount)||0)+1)*0.5;
   save.gold-=upgradeCost;save.extremeCount=(Number(save.extremeCount)||0)+1;
@@ -750,6 +737,13 @@ document.addEventListener('click',e=>{
    persist();
   }
   store();tree();
+ }
+ else if(b.id==='rebirth'){
+  if(!rebirthConfirm){rebirthConfirm=true;$('rebirthWarn').hidden=false;return;}
+  if(alive()){const g=Math.round((save.run.exp+(save.G&&!save.G.done?save.G.exp:0))/200);save.gold+=g;}
+  save.run=null;save.G=null;
+  save.level=1;save.xp=0; // 極限強化(permaStats/extremeCount)・スキル・ゴールドは触らない
+  store();tree();title();
  }
  else if(b.id==='resume')resume();
  else if(pendingAction?.kind==='carry'&&b.dataset.carryIndex!==undefined){const i=+b.dataset.carryIndex,arr=pendingAction.selected;pendingAction.selected=arr.includes(i)?arr.filter(x=>x!==i):(arr.length<2?[...arr,i]:arr);save.run.carrySelected=pendingAction.selected.slice();refreshCarryChoice();store();}
