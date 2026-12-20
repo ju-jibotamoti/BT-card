@@ -140,10 +140,10 @@ li{margin-bottom:4px}
 </section>
 <section id="v-rules" hidden>
  <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは450（つよいCPUは540）。敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
- <h2>手番とカード補充</h2><p>自分またはCPUの手番が始まるたびに、そのプレイヤーのHPが最大HPの3%回復します（最大HPを超えません）。</p><ul><li>手札7枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。</li></ul>
- <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。攻撃効果がすべて解決した後、犠牲1枚につき最大HPの3%（複数枚なら枚数分）の自傷ダメージを受けます。自傷でHPが0以下になる場合はHP1で踏みとどまります。強化対象と完全一致する犠牲カードが1枚なら自傷0、2枚以上なら自傷0に加えて最大HPの20%を回復します。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が10%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が1.0ずつ上がります（上限なし）。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
+ <h2>手番とカード補充</h2><p>自分またはCPUの手番が始まるたびに、そのプレイヤーのHPが最大HPの3%回復します（最大HPを超えません）。</p><ul><li>手札7枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。追加札は手札から複数選んで同時に使え、獲得枚数は「使用枚数+1」になります。3枚以上同時に使うと手番を休まず継続できます。</li><li>バフ・デバフ札（足止めを除く）は、同じ種類の札を追加で選んで同時に使うと、全ての効果が2倍になります。</li></ul>
+ <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。攻撃効果がすべて解決した後、犠牲1枚につき最大HPの3%（複数枚なら枚数分）の自傷ダメージを受けます。自傷でHPが0以下になる場合はHP1で踏みとどまります。強化対象と完全一致する犠牲カードが1枚なら自傷0、2枚以上なら自傷0に加えて最大HPの20%を回復します。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が10%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が1.0ずつ上がります（上限なし）。</li><li>会心率が100%を超えた分は、超過1%ごとに会心倍率+0.05（超過100%で+5.0）に変換されます。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
  <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
- <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき5%減らします。防御力・スキル防御と合算し、軽減率が100%を超えた分は相手へ反射します。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。ただし消費する札が「代償防御」なら、その1枚だけで足ります。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、消費できる札がないときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
+ <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき5%減らします。防御力・スキル防御と合算し、ダメージ軽減率の上限は80%です。80%を超えた防御バフ分は、そのぶん反射倍率として相手へ反射されます。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。ただし消費する札が「代償防御」なら、その1枚だけで足ります。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、消費できる札がないときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
  <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。デバフと同じ効果量なので、デバフを打ち消せます。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む前に、現在の手札から2枚を選んで引き継げます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
  <h2>デバフ</h2><ul><li>デバフは永続で、その対戦が終わるまで消えません。同じ札を重ねるほど効果が上がります。</li><li>効果量はバフと同じです。威圧は1重につき与ダメ-10%（力溜めの+10%と相殺）、鎧砕きは1重につき被ダメ+5%（守りの構えの-5%と相殺）、毒刃は1重につき手番開始時45ダメージ（守りの構え・防御スキルで軽減）。</li><li>「浄化」は自分のデバフをすべて解除します。1回の対戦で1枚だけ、ランダムなタイミングで手札に現れます（相手にも1枚）。使わずに倒しきると出ないこともあります。</li></ul><h2>複数対戦モード</h2><ul><li>自分とCPU3人の3連戦です。難易度は固定で選べません。第2戦は敵HP+50%、第3戦は敵HP+100%で、HPとバフは次の戦いへ引き継ぎ（HPは最大HPの20%回復）。3連勝で1000ゴールドを獲得します。途中で負けると報酬はありません。CPUは全員あなたを狙います。3人とも倒せば勝ち、あなたのHPが0になると負けです。</li><li>敵パネルをクリックすると、単体攻撃・特殊攻撃・デバフなどの対象を選べます。倒した敵の順番は飛ばされます。</li><li>専用カード「全体攻撃」（薙ぎ払い・烈風陣）が1巡に1枚加わり、敵全員にダメージを与えます。</li><li>スキル・極限強化・レベルの効果は適用されません。バフとデバフの効果は1/3になります。連勝・経験値には影響しません（ゴールドは3連勝の報酬のみ）。</li></ul><h2>レベル</h2><p>敵を倒すと経験値（20×現在の連勝数）を得ます。レベルアップに必要な経験値は「100×現在のレベル」です。レベル1つにつき、最大HP+0.2%・攻撃力+0.5%・受けるダメージ+0.3%（デメリット）になります。</p><h2>ゴールドとスキル</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷200がゴールドになります。会心の運に左右されません。ゴールドは「スキル」で与ダメージ、クリティカルダメージ、防御の強化に使えます。スキルはゲームオーバーになっても消えません。スキルツリーをすべて習得すると、極限強化回数に応じたゴールドで最大HP・攻撃力・防御効果をすべて現在値の10%強化できます。</p>
 </section>
@@ -165,13 +165,13 @@ const CARDS={
  power:{n:'力溜め',t:'buf',c:2,d:'永続で与えるダメージ+10%。上限なし。',buff:'atk'},
  focus:{n:'集中',t:'buf',c:2,d:'永続で会心率+10%。会心率の上限はない。',buff:'crit'},
  edge:{n:'会心の心得',t:'buf',c:2,d:'永続で会心倍率+1.0。上限なし。',buff:'mult'},
- guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-5%。上限なし（軽減は最大95%まで）。',buff:'guard'},
+ guard:{n:'守りの構え',t:'def',c:1,d:'永続で受ける攻撃ダメージ-5%。上限なし（軽減は最大80%まで。超えた分は反射倍率になる）。',buff:'guard'},
  sacrificeDefense:{n:'代償防御',t:'def',c:1,d:'使うとき手札を2枚消費する（消費する札が代償防御なら1枚でよい）。次に受ける攻撃を必ず完全に防ぐ。防御後のデメリットはない。',sacrificeDefense:true},
  heal:{n:'手当て',t:'heal',c:1,d:'HPを150回復。各巡に25%の確率で追加される。',heal:150},
  cleanse:{n:'浄化',t:'cleanse',c:1,d:'自分にかかっているデバフをすべて解除する。1回の対戦で1枚だけ、ランダムなタイミングで手札に現れる。',cleanse:true},
  sweep:{n:'薙ぎ払い',t:'aoe',c:2,d:'敵全員に70ダメージ。複数対戦モード専用。',power:70,aoe:true,multiOnly:true},
  storm:{n:'烈風陣',t:'aoe',c:1,d:'敵全員に40ダメージを2回。会心は1回・1人ごとに判定。複数対戦モード専用。',power:40,hits:2,aoe:true,multiOnly:true},
- extra:{n:'代償の追加札',t:'extra',c:1,d:'ランダムなカードを2枚獲得する。次の自分のターンは行動できない。',extra:true},
+ extra:{n:'代償の追加札',t:'extra',c:1,d:'ランダムなカードを2枚獲得する。次の自分のターンは行動できない。追加札を複数選んで同時に使うと、獲得枚数は「使用枚数+1」。3枚以上同時に使うとターンを休まず継続できる。',extra:true},
  fear:{n:'威圧',t:'deb',c:1,d:'永続で相手の与えるダメージ-10%。重ねるほど効果が上がる。',foe:['weak']},
  break:{n:'鎧砕き',t:'deb',c:2,d:'永続で相手が受ける攻撃ダメージ+5%。重ねるほど効果が上がる。',foe:['vuln']},
  venom:{n:'毒刃',t:'deb',c:1,d:'永続で相手の手番開始時に45ダメージ。重ねるほど増える。',foe:['poison']},
@@ -254,23 +254,29 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},skills=noSkill(
  return G;
 }
 function critRate(p,c){return Math.max(0,Math.round((CRIT_BASE+(p.b.crit||0)*10*bsOf(p)+((c&&c.crit)||0))*10)/10);}
-function critMult(p){return Math.round((CRIT_MULT+p.b.mult*1*bsOf(p)+(p.sk?.mult||0)*SKILL_CRIT_STEP)*10)/10;}
+// 会心率が100%を超えた分は、超過1%ごとに会心倍率+0.05へ変換される（超過100%で+5.0）。
+const CRIT_OVER_STEP=0.05;
+const critOver=(p,c)=>Math.max(0,critRate(p,c)-100)*CRIT_OVER_STEP;
+function critMult(p,c){return Math.round((CRIT_MULT+p.b.mult*1*bsOf(p)+(p.sk?.mult||0)*SKILL_CRIT_STEP+critOver(p,c))*10)/10;}
+// ダメージ軽減率は最大80%。80%を超えた分は反射倍率に変わる。
+const RED_CAP=0.8;
+const effRed=r=>Math.min(RED_CAP,r);
 // 攻撃バフと威圧は同じ効果量(10%/重)で相殺される。
 const atkTerm=me=>Math.max(0.1,1+((me.b.atk||0)-stk(me,'weak'))*0.10*bsOf(me));
 const weakTerm=me=>Math.max(0.1,1-stk(me,'weak')*0.10*bsOf(me))*(me.st.weak40?0.6:1);
 // 守りの構え・防御スキルの軽減と、鎧砕きの被ダメ増加(5%/重)は相殺される。
 const guardReduction=p=>((p.b.guard||0)*0.05*bsOf(p)+(p.sk?.def||0)*0.04)*(p.defMultiplier||1);
 const defReduction=p=>guardReduction(p)-stk(p,'vuln')*0.05*bsOf(p);
-const poisonDamage=p=>Math.round(POISON*stk(p,'poison')*bsOf(p)*Math.max(0,1-guardReduction(p)));
-function hitDamage(me,foe,power,crit){
+const poisonDamage=p=>Math.round(POISON*stk(p,'poison')*bsOf(p)*Math.max(0,1-effRed(guardReduction(p))));
+function hitDamage(me,foe,power,crit,c){
  let d=power*atkTerm(me)*(1+(me.sk?.atk||0)*0.05)*(me.atkMultiplier||1)*(me.st.weak40?0.6:1);
- if(crit)d*=critMult(me);
+ if(crit)d*=critMult(me,c);
  if(me.half)d*=0.5;
- d*=(1+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-defReduction(foe));
+ d*=(1+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-effRed(defReduction(foe)));
  return Math.round(d);
 }
 function specialAttackDamage(me,foe,base){
- let d=base*(me.atkMultiplier||1)*weakTerm(me)*(1+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-defReduction(foe));
+ let d=base*(me.atkMultiplier||1)*weakTerm(me)*(1+(foe.st.emptyVuln?0.5:0))*Math.max(0,1-effRed(defReduction(foe)));
  return Math.max(0,Math.round(d));
 }
 function reflectDamage(G,sourceIndex,targetIndex,amount,ev){
@@ -294,12 +300,13 @@ function resolveIncoming(G,targetIndex,attackerIndex,damage,ev,meta={}){
  if(!target.specialDefense && (meta.k===undefined || meta.k==='hit' || meta.k==='specialHit')){
   target.specialDefenseReady=true;
  }
- // 守りの構え・スキル防御・基礎防御を合算。100%を超えた軽減率は超過分を攻撃者へ反射する。
+ // 守りの構え・スキル防御・基礎防御を合算。軽減率は最大80%で、超過分は反射倍率として攻撃者へ反射する。
  const reduction=defReduction(target);
  if(reduction!==0){
-  const reflected=Math.round(amount*Math.max(0,reduction-1));
+  // 軽減率は最大80%。80%を超えた防御バフ分は、そのぶん反射倍率として上乗せされる。
+  const reflected=Math.round(amount*Math.max(0,reduction-RED_CAP));
   if(reflected>0)reflectDamage(G,targetIndex,attackerIndex,reflected,ev);
-  amount=Math.round(amount*Math.max(0,1-reduction));
+  amount=Math.round(amount*Math.max(0,1-effRed(reduction)));
  }
  // 特殊防御を構えていない間だけ、被弾で使用権を得る。構え中は反射成功まで維持する。
  if(target.specialDefense){
@@ -328,6 +335,7 @@ function pickTarget(G,t){
 const foeIndexOf=(G,who,t)=>who===0?pickTarget(G,t):0;
 function nextTurn(G){const n=G.p.length;let i=G.turn;for(let s=0;s<n;s++){i=(i+1)%n;if(G.p[i].hp>0)return i;}return G.turn;}
 // 使えない札の判定（人間・CPU・描画で共通）
+const groupOf=c=>c.extra?'extra':c.buff?'buf':c.foe?'deb':null;
 function canPayDefCost(others){return others.length>=SAC_DEF_COST||others.some(k=>CARDS[k]?.sacrificeDefense);}
 function costOk(hand,idx){
  const ks=idx.map(i=>hand[i]);
@@ -385,6 +393,15 @@ function play(G,index,r=Math.random,options={}){
   const discarded=sacIdx.map(si=>me.hand.splice(si,1)[0]);
   const sacrificeCount=isCostCard?0:sacIdx.length,damageFactor=sacrificeCount>0?1.5+sacrificeCount:1;
   ev.push({k:'card',who,key});
+  // バフ・デバフ・追加札は、同じ種類の札を追加で選んで同時に使える。
+  let multiKeys=[];
+  if(options.multiIndices&&groupOf(c)){
+   const mi=[...new Set(options.multiIndices.map(i=>i>index?i-1:i))].filter(i=>i>=0&&i<me.hand.length&&groupOf(CARDS[me.hand[i]])===groupOf(c)).sort((a,b)=>b-a);
+   multiKeys=mi.map(i=>me.hand.splice(i,1)[0]);
+   for(const mk of multiKeys)ev.push({k:'card',who,key:mk});
+   if(multiKeys.length&&!c.extra)ev.push({k:'multi',who,count:multiKeys.length+1});
+  }
+  const multiCards=[c,...multiKeys.map(k=>CARDS[k])],effMult=multiKeys.length&&!c.extra?2:1;
   if(isCostCard)ev.push({k:'costDiscard',who,cards:discarded});
   const exactMatches=sacrificeCount?discarded.filter(discardedKey=>discardedKey===key).length:0;
   const hpCost=sacrificeCount&&exactMatches===0?Math.round(me.max*0.03*sacrificeCount):0;
@@ -392,18 +409,18 @@ function play(G,index,r=Math.random,options={}){
   const downCheck=ti=>{const t=G.p[ti];if(G.multi&&t.hp<=0&&!t.downed){t.downed=true;ev.push({k:'down',who:ti});}};
   if(c.power)for(let i=0;i<(c.hits||1)&&G.winner===null;i++)for(const ti of targets){
    const ft=G.p[ti];if(ft.hp<=0)continue;
-   const q=Math.min(1,critRate(me,c)/100),powered=c.power*damageFactor;if(who===0)G.exp+=hitDamage(me,ft,powered,false)*(1-q)+hitDamage(me,ft,powered,true)*q;
-   const crit=r()<q,v=hitDamage(me,ft,powered,crit);resolveIncoming(G,ti,who,v,ev,{crit});checkWin(G);downCheck(ti);
+   const q=Math.min(1,critRate(me,c)/100),powered=c.power*damageFactor;if(who===0)G.exp+=hitDamage(me,ft,powered,false,c)*(1-q)+hitDamage(me,ft,powered,true,c)*q;
+   const crit=r()<q,v=hitDamage(me,ft,powered,crit,c);resolveIncoming(G,ti,who,v,ev,{crit});checkWin(G);downCheck(ti);
   }
   if(c.specialAttack&&G.winner===null){
    let base=Math.round(foe.max/20*damageFactor);if(me.half){base=Math.round(base*0.5);me.half=false;}
    const v=specialAttackDamage(me,foe,base);resolveIncoming(G,foeIdx,who,v,ev,{k:'specialHit',countDamage:true});checkWin(G);downCheck(foeIdx);
   }
   if(c.power)me.half=!!c.halve;
-  if(c.buff)me.b[c.buff]=Math.min(BUFF_MAX[c.buff],(me.b[c.buff]||0)+1);
+  for(const mc of multiCards)if(mc.buff)me.b[mc.buff]=Math.min(BUFF_MAX[mc.buff],(me.b[mc.buff]||0)+effMult);
   if(c.specialDefense){me.specialDefenseReady=false;me.specialDefense=true;ev.push({k:'sdef',who});}
   if(c.sacrificeDefense){me.sacrificeDefense=true;ev.push({k:'sacrificeDefense',who});}
-  if(c.foe){const dk=c.foe[0],n=stk(foe,dk)+1;foe.st[dk]={stacks:n};ev.push({k:'debuff',who:foeIdx,key:dk,stacks:n,from:who});}
+  for(const mc of multiCards)if(mc.foe){const dk=mc.foe[0],n=stk(foe,dk)+effMult;foe.st[dk]={stacks:n};ev.push({k:'debuff',who:foeIdx,key:dk,stacks:n,from:who});}
   if(c.cleanse){for(const dk of DEBUFFS)delete me.st[dk];ev.push({k:'cleanse',who});}
   if(c.heal){
    const oldHp=me.hp,oldMax=me.max;
@@ -412,7 +429,7 @@ function play(G,index,r=Math.random,options={}){
   }
   if(c.slow)foe.gauge=Math.max(0,foe.gauge-c.slow);
   if(c.speed)me.gauge+=c.speed;
-  if(c.extra){const keys=Object.keys(CARDS).filter(k=>k!=='cleanse'&&(!CARDS[k].multiOnly||me.aoe));for(let n=0;n<2;n++){const added=keys[Math.floor(r()*keys.length)];me.hand.push(added);ev.push({k:'extra',who,card:added});}me.skipTurns=(me.skipTurns||0)+1;}
+  if(c.extra){const keys=Object.keys(CARDS).filter(k=>k!=='cleanse'&&(!CARDS[k].multiOnly||me.aoe));const used=1+multiKeys.length,gain=used+1;for(let n=0;n<gain;n++){const added=keys[Math.floor(r()*keys.length)];me.hand.push(added);ev.push({k:'extra',who,card:added});}if(used>=3)ev.push({k:'extraKeep',who,count:used});else me.skipTurns=(me.skipTurns||0)+1;}
   // 代償の自傷は攻撃・カード効果の解決後に適用する。自傷だけで敗北しない。
   if(sacrificeCount){
    me.hp=Math.max(1,me.hp-hpCost);
@@ -437,9 +454,9 @@ function scoreCard(G,key){
  const who=G.turn,me=G.p[who],foe=G.p[foeIndexOf(G,who)],c=CARDS[key];let s=0;
  const atks=me.hand.filter(k=>CARDS[k].t==='atk').length;
  if(c.specialDefense&&(!me.specialDefenseReady||me.specialDefense))return -1e9;
- if(c.power){const rate=Math.min(1,critRate(me,c)/100);const n=hitDamage(me,foe,c.power,false)*(c.hits||1);
+ if(c.power){const rate=Math.min(1,critRate(me,c)/100);const n=hitDamage(me,foe,c.power,false,c)*(c.hits||1);
   s+=n*(1+rate*(critMult(me)-1));
-  if(n>=foe.hp)s+=5000; else if(hitDamage(me,foe,c.power,true)*(c.hits||1)>=foe.hp)s+=rate*1500;}
+  if(n>=foe.hp)s+=5000; else if(hitDamage(me,foe,c.power,true,c)*(c.hits||1)>=foe.hp)s+=rate*1500;}
  if(c.specialAttack){const n=specialAttackDamage(me,foe,Math.round(foe.max/20));s+=n*1.2;if(n>=foe.hp)s+=5000;}
  if(c.buff&&(me.b[c.buff]||0)<BUFF_MAX[c.buff])s+=(c.buff==='crit'&&critRate(me)>=100?0:{atk:200,crit:190,mult:150,guard:160}[c.buff]);
  if(c.specialDefense)s+=260;
@@ -511,7 +528,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const name=i=>i?(G&&G.multi?`CPU${i}`:'CPU'):'あなた';
 function effectText(k,me,foe){
  const c=CARDS[k],parts=[c.d];
- if(c.power){const hits=c.hits||1;parts.push(`現在の目安ダメージ：通常 ${hitDamage(me,foe,c.power,false)}×${hits}／会心 ${hitDamage(me,foe,c.power,true)}×${hits}`);}
+ if(c.power){const hits=c.hits||1;parts.push(`現在の目安ダメージ：通常 ${hitDamage(me,foe,c.power,false,c)}×${hits}／会心 ${hitDamage(me,foe,c.power,true,c)}×${hits}`);}
  if(c.specialAttack)parts.push(`今回の基礎ダメージ：${Math.round(foe.max/20)}`);
  if(c.specialDefense)parts.push(me.specialDefense?'現在：発動待機中':me.specialDefenseReady?'現在：使用可能':'現在：相手の攻撃を受けるまで使用不可');
  if(c.sacrificeDefense)parts.push(me.sacrificeDefense?'現在：すでに構えている（重ねがけ不可）':`手札${SAC_DEF_COST}枚（代償防御の札なら1枚）を消費して使用`);
@@ -672,6 +689,8 @@ async function show(events,t){
    log(`　同じカードが2枚以上一致！HPを${e.v}回復（HP ${e.hp}/${e.max}）`);
    hpChange={who:e.who,hp:e.hp,duration:760};ms=760;
   }
+  else if(e.k==='multi'){$('banner').textContent=`${e.count}枚同時使用！効果2倍`;log(`　${e.count}枚を同時使用し、効果が2倍`);ms=650;}
+  else if(e.k==='extraKeep'){$('banner').textContent=`${e.count}枚同時使用！ターン継続`;log(`　${e.count}枚の追加札で獲得枚数+1、手番を休まず継続`);ms=650;}
   else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');ms=700;}
   else if(['hit','poison','reflect','specialHit'].includes(e.k)){
    if(e.k==='poison')$('banner').textContent=`${name(e.who)}に毒ダメージ`;
@@ -707,6 +726,21 @@ function refreshCostChoice(){
  $('stageAction').querySelectorAll('[data-cost-index]').forEach(b=>b.classList.toggle('selected',p.selected.includes(+b.dataset.costIndex)));
  const ok=$('stageAction').querySelector('[data-cost-confirm]');
  if(ok){const hand=G.p[0].hand;const valid=costOk(hand,p.selected);ok.disabled=!valid;ok.textContent=valid?`この${p.selected.length}枚を消費して「${CARDS[hand[p.index]].n}」を使用`:`消費するカードを選んでください（${p.selected.length}/${SAC_DEF_COST}）`;}
+}
+function beginMultiChoice(index){
+ const me=G.p[0],c0=CARDS[me.hand[index]],g=groupOf(c0);
+ const available=me.hand.map((k,i)=>({k,i})).filter(x=>x.i!==index&&groupOf(CARDS[x.k])===g);
+ pendingAction={kind:'multi',index,selected:[]};
+ const hint=g==='extra'?'追加札を複数選ぶと獲得枚数は「使用枚数+1」。3枚以上（この札を含む）で手番を休まず継続できます。':'同じ種類の札を追加で選ぶと、全ての効果が2倍になります。';
+ $('stageAction').innerHTML=`<div class="choice-panel"><b>同時に使うカードを選択（任意）</b><p class="meta">${hint}</p><div class="choice-cards">${available.map(x=>{const c=CARDS[x.k];return `<button class="choice-card" data-mx-index="${x.i}"><em>${TYPES[c.t]}</em>${c.n}</button>`;}).join('')}</div><div class="choice-actions"><button class="btn main" data-mx-confirm></button><button class="btn" data-choice-cancel>キャンセル</button></div></div>`;
+ refreshMultiChoice();
+}
+function refreshMultiChoice(){
+ const p=pendingAction;if(!p||p.kind!=='multi')return;
+ const g=groupOf(CARDS[G.p[0].hand[p.index]]),total=p.selected.length+1;
+ $('stageAction').querySelectorAll('[data-mx-index]').forEach(b=>b.classList.toggle('selected',p.selected.includes(+b.dataset.mxIndex)));
+ const ok=$('stageAction').querySelector('[data-mx-confirm]');
+ if(ok)ok.textContent=total===1?`「${CARDS[G.p[0].hand[p.index]].n}」を1枚だけ使用`:g==='extra'?`${total}枚同時使用（獲得${total+1}枚${total>=3?'・手番継続':''}）`:`${total}枚同時使用（効果2倍）`;
 }
 function beginSacrificeChoice(index){
  const me=G.p[0],card=CARDS[me.hand[index]],available=me.hand.map((k,i)=>({k,i})).filter(x=>x.i!==index);
@@ -851,10 +885,12 @@ document.addEventListener('click',e=>{
   if(b.dataset.choiceCancel!==undefined){pendingAction=null;$('stageAction').innerHTML='';}
   else if(pendingAction?.kind==='defcost'&&b.dataset.costIndex!==undefined){const i=+b.dataset.costIndex,arr=pendingAction.selected;const sd=!!CARDS[G.p[0].hand[i]]?.sacrificeDefense;if(arr.includes(i))pendingAction.selected=arr.filter(x=>x!==i);else if(sd)pendingAction.selected=[i];else{const base=arr.filter(x=>!CARDS[G.p[0].hand[x]]?.sacrificeDefense);pendingAction.selected=base.length<SAC_DEF_COST?[...base,i]:base;}refreshCostChoice();}
   else if(pendingAction?.kind==='defcost'&&b.dataset.costConfirm!==undefined){const action=pendingAction;if(!costOk(G.p[0].hand,action.selected))return;pendingAction=null;$('stageAction').innerHTML='';advance(play(G,action.index,Math.random,{sacrificeIndices:action.selected}));}
+  else if(pendingAction?.kind==='multi'&&b.dataset.mxIndex!==undefined){const i=+b.dataset.mxIndex,arr=pendingAction.selected;pendingAction.selected=arr.includes(i)?arr.filter(x=>x!==i):[...arr,i];refreshMultiChoice();}
+  else if(pendingAction?.kind==='multi'&&b.dataset.mxConfirm!==undefined){const action=pendingAction;pendingAction=null;$('stageAction').innerHTML='';advance(play(G,action.index,Math.random,{multiIndices:action.selected}));}
   else if(pendingAction?.kind==='sacrifice'&&b.dataset.sacrificeIndex!==undefined){const i=+b.dataset.sacrificeIndex,arr=pendingAction.selected;pendingAction.selected=arr.includes(i)?arr.filter(x=>x!==i):[...arr,i];refreshSacrificeChoice();}
   else if(pendingAction?.kind==='sacrifice'&&b.dataset.sacrificeConfirm!==undefined){const action=pendingAction;pendingAction=null;$('stageAction').innerHTML='';advance(play(G,action.index,Math.random,{sacrificeIndices:action.selected}));}
   else if(b.id==='redraw')advance(play(G,-1));
-  else if(b.dataset.i!==undefined){const i=+b.dataset.i,c=CARDS[G.p[0].hand[i]];if(!c||locked(G.p[0],i))return;if(c.sacrificeDefense)beginCostChoice(i);else if(c.power||c.specialAttack)beginSacrificeChoice(i);else advance(play(G,i));}
+  else if(b.dataset.i!==undefined){const i=+b.dataset.i,c=CARDS[G.p[0].hand[i]];if(!c||locked(G.p[0],i))return;if(c.sacrificeDefense)beginCostChoice(i);else if(c.power||c.specialAttack)beginSacrificeChoice(i);else if(groupOf(c)&&G.p[0].hand.some((k,j)=>j!==i&&groupOf(CARDS[k])===groupOf(c)))beginMultiChoice(i);else advance(play(G,i));}
  }
 });
 function route(){
