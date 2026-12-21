@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>会心札</title>
 <style>
+/* 札を打つ卓: 藍の布、象牙の札、朱の会心 */
 :root{color-scheme:dark;--cloth:#14233b;--panel:#1d3050;--line:#38507a;--ink:#eef0f6;--dim:#a9b6d0;--paper:#f3eedf;--sumi:#1c1a17;--shu:#ff5a36;--gold:#f2c14e;
  --atk:#b3341f;--buf:#8a6200;--deb:#5b3a8e;--one:#0f6e66;--def:#356d52;--sdef:#276b9b;--satk:#8b3d63;--heal:#267c70;--good:#6fd3a0;--bad:#ff8d7a;
  --disp:Georgia,'Yu Mincho','Hiragino Mincho ProN',serif;--body:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -53,7 +54,7 @@ button{font:inherit;cursor:pointer}
 #stage{position:relative;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:4px 0 8px}
 #banner{font-weight:900;font-size:18px;min-height:28px}
 .pile-label{font-size:11px;letter-spacing:.12em;color:var(--dim);margin-top:3px}
-.card-pile{position:relative;width:min(100%,280px);height:180px;margin:8px auto 0;isolation:isolate;overflow:visible}
+.card-pile{position:relative;width:min(100%,260px);height:166px;margin:3px auto 0;isolation:isolate}
 .pile-card{position:absolute;left:50%;top:4px;width:116px;height:150px;padding:10px 9px;display:flex;flex-direction:column;gap:7px;text-align:left;overflow:hidden;border:2px solid color-mix(in srgb,var(--c),#fff 28%);border-top:7px solid var(--c);border-radius:9px;background:var(--paper);color:var(--sumi);box-shadow:0 7px 14px #0008,inset 0 0 0 3px #ffffff44;transform-origin:bottom center}
 .pile-card::before{content:attr(data-mark);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:90px;line-height:1;font-weight:900;color:var(--c);opacity:.19;pointer-events:none;transform:rotate(-10deg)}
 .pile-card::after{content:'';position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--c),#fff 38%);border-radius:4px;pointer-events:none}
@@ -62,9 +63,6 @@ button{font:inherit;cursor:pointer}
 .pile-card strong{font-family:var(--disp);font-size:16px;line-height:1.25}
 .pile-card small{margin-top:auto;font-size:10px;font-weight:700;color:var(--c)}
 .pile-card.mine{outline:1px solid #f2c14e;outline-offset:-4px}
-.pile-card.latest{animation:cardFadeIn .12s ease-out both}
-.sacrifice-aura{animation:none}
-@keyframes cardFadeIn{from{opacity:0}to{opacity:1}}
 #stageAction{min-height:0;margin-top:4px}
 #stageAction:empty{display:none}
 .choice-panel{max-width:560px;margin:8px auto;padding:12px;border:1px solid var(--gold);border-radius:10px;background:#0c192b;text-align:center}
@@ -89,6 +87,7 @@ button{font:inherit;cursor:pointer}
 #cardTip{position:fixed;display:none;z-index:9999;left:0;top:0;width:min(300px,calc(100vw - 24px));padding:10px 12px;background:#091525f5;color:#f5f0df;border:1px solid #d3b66a;border-radius:9px;box-shadow:0 5px 14px #0008;pointer-events:none;line-height:1.5}
 #cardTip.show{display:block}
 #cardTip .tip-title{display:block;font-family:var(--disp);font-size:15px;color:#fff;margin-bottom:4px}
+#cardTip .tip-flavor{font-size:13px;font-weight:700;color:#f2c14e;margin:0 0 5px}
 #cardTip .tip-effect{font-size:12px;color:#d5deec;margin:0}
 .cleanse{--c:#3d8fa8}.aoe{--c:#c2571a}.steal{--c:#a45b9a}.extra{--c:#a06a27}.atk{--c:var(--atk)}.buf{--c:var(--buf)}.deb{--c:var(--deb)}.one{--c:var(--one)}.def{--c:var(--def)}.sdef{--c:var(--sdef)}.satk{--c:var(--satk)}.heal{--c:var(--heal)}
 #log{list-style:none;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:6px;height:120px;overflow-y:auto;font-size:13px;color:var(--dim)}
@@ -104,20 +103,6 @@ li{margin-bottom:4px}
 .perma-upgrades{grid-column:1/-1;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:14px}.perma-upgrades h3{margin:0 0 6px;font-family:var(--disp);color:var(--gold)}.perma-upgrades p{margin:6px 0 10px;font-size:13px;color:var(--dim)}.perma-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.perma-grid .node{min-height:90px}@media(max-width:520px){.perma-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.hand{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 7px}.hand .card{min-height:145px;padding:7px 6px}.hand .card strong{font-size:15px}.hand .card em{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#fxLayer{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;overflow:visible;z-index:20}
-.fx{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:none;will-change:transform,opacity}
-.fx-slash{width:280px;height:280px}
-.fx-slash::before,.fx-slash::after{content:'';position:absolute;inset:14% 2%;background:linear-gradient(90deg,transparent 0%,#ff5a36 35%,#fff 50%,#ff5a36 65%,transparent 100%);box-shadow:0 0 36px #ff5a36;animation:fxSlash .55s ease-out forwards}
-.fx-slash::after{transform:rotate(30deg);animation-delay:.05s}
-@keyframes fxSlash{0%{opacity:0;transform:scaleX(.15)}35%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.45)}}
-.fx-impact{width:240px;height:240px;margin-left:-120px;margin-top:-120px;border-radius:50%;border:6px solid #f2c14e;box-shadow:0 0 48px #f2c14e,inset 0 0 56px #ff5a3666;animation:fxPop .55s ease-out forwards}
-@keyframes fxPop{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.7)}}
-.fx-arrow{font-size:120px;font-weight:900;line-height:1;text-shadow:0 0 32px currentColor,0 0 64px currentColor;animation:fxUp .75s ease-out forwards}
-.fx-arrow.down{animation-name:fxDown}.fx-arrow.buff{color:#ff9a3c}.fx-arrow.deb{color:#6ec8ff}.fx-arrow.heal{color:#8dff9a}
-@keyframes fxUp{0%{opacity:0;transform:translate(-50%,50px) scale(.5)}30%{opacity:1;transform:translate(-50%,-20px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-130px) scale(1)}}
-@keyframes fxDown{0%{opacity:0;transform:translate(-50%,-70px) scale(.5)}30%{opacity:1;transform:translate(-50%,-20px) scale(1.25)}100%{opacity:0;transform:translate(-50%,100px) scale(1)}}
-.fx-magic{width:260px;height:260px;margin-left:-130px;margin-top:-130px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#e9d5ff 25%,#a78bfa 55%,transparent 70%);box-shadow:0 0 60px #7c3aed,0 0 100px #a78bfa;animation:fxPop .65s ease-out forwards}
-.fx-barrier{width:260px;height:260px;margin-left:-130px;margin-top:-130px;border-radius:50%;border:6px solid #5eead4;box-shadow:0 0 52px #2dd4bf,inset 0 0 70px #14b8a677;animation:fxPop .65s ease-out forwards}
 </style>
 <div class="wrap" id="app">
 <header><h1>会心<span>札</span></h1><nav><a href="#play">対戦</a><a href="#rules">ルール</a><a href="#cards">カード</a><a href="#shop">ショップ</a></nav></header>
@@ -140,9 +125,10 @@ li{margin-bottom:4px}
  <div id="game" hidden class="wrap">
   <div id="enemies"><div class="side enemy" id="s1"></div><div class="side enemy" id="s2" hidden></div><div class="side enemy" id="s3" hidden></div></div>
   <div id="stage" aria-live="polite">
+   
    <div id="banner"></div>
    <div class="pile-label">使用したカード</div>
-   <div id="cardPile" class="card-pile" aria-label="使用したカードの山"><div id="fxLayer" aria-hidden="true"></div></div>
+   <div id="cardPile" class="card-pile" aria-label="使用したカードの山"></div>
    <div id="stageAction"></div>
   </div>
   <div class="side" id="s0"></div>
@@ -150,7 +136,7 @@ li{margin-bottom:4px}
   <div class="row"><button class="btn" id="redraw">カード交換（枚数維持・1行動）</button><button class="btn" id="quit">タイトルへ戻る</button></div>
   <ul id="log" aria-label="対戦の記録"></ul>
  </div>
- <div id="cardTip" role="tooltip" aria-hidden="true"><strong class="tip-title"></strong><p class="tip-effect"></p></div>
+ <div id="cardTip" role="tooltip" aria-hidden="true"><strong class="tip-title"></strong><p class="tip-flavor"></p><p class="tip-effect"></p></div>
 </section>
 <section id="v-rules" hidden>
  <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは450（つよいCPUは540）。敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）^1.5」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
@@ -169,6 +155,7 @@ li{margin-bottom:4px}
 const HP_MAX=1100, HAND=7, CRIT_BASE=5, CRIT_MULT=5, POISON=45, HP_UP=0.05, MAX_ACTS=3, GAUGE_TURN=20, SAC_DEF_COST=2, CRIT_STEP=0.5, SKILL_CRIT_STEP=0.5;
 const TYPES={atk:'攻撃',def:'防御',sdef:'特殊防御',buf:'バフ',deb:'デバフ',one:'ワンモア',heal:'回復',extra:'追加札',cleanse:'浄化',aoe:'全体攻撃'};
 const TYPE_MARK={atk:'⚔',def:'🛡',sdef:'⛨',buf:'✦',deb:'☠',one:'↗',heal:'✚',extra:'＋',cleanse:'✧',aoe:'❂'};
+// 回復以外の7カテゴリは各巡1枚。回復は巡ごとに25%の確率で追加。
 const BAG_TYPES=['atk','def','sdef','buf','deb','one','extra'];
 const CARDS={
  slash:{n:'斬撃',t:'atk',c:3,d:'100ダメージ。',power:100},
@@ -193,14 +180,26 @@ const CARDS={
  quick:{n:'早業',t:'one',c:2,d:'50ダメージを与え、すぐにもう1回行動。次の攻撃は半分。',power:50,again:true,halve:true},
  sdef:{n:'特殊防御',t:'sdef',c:1,d:'相手の攻撃を受けた後に使用可能。使用後は攻撃を受けるまで構えが続き、ダメージを30%軽減して軽減分の50%を反射。反射が発生した瞬間に効果が消える。',specialDefense:true},
 };
+const FLAVOR={
+ slash:'迷いを断ち切る、一太刀。',combo:'一撃で終わらないなら、三度重ねる。',heavy:'重さこそ、揺るがぬ答え。',pierce:'守りの隙間に、刃を通す。',
+ power:'静かに力を蓄え、次の一撃に託す。',focus:'呼吸を整え、狙いを一点に定める。',edge:'刃の光が、会心の兆しを映す。',guard:'崩れぬ構えが、次の一手を支える。',
+sacrificeDefense:'札を捧げ、迫る一撃を完全に無へ帰す。',heal:'傷を癒やし、次の戦いへ備える。',fear:'その一歩を、恐れで鈍らせる。',break:'堅い鎧にも、必ず綻びはある。',
+ venom:'刃に残る毒は、時を味方につける。',bind:'足を止め、流れをこちらへ引き寄せる。',gale:'風をまとい、もう一度前へ。',quick:'刹那をつかみ、手数で押し切る。',
+ sdef:'受けた痛みを蓄え、反撃の盾に変える。',
+ extra:'一枚を得る代償に、次の手番を捧げる。',
+ cleanse:'澄んだ水が、身にまとう呪いを洗い流す。',sweep:'ひと振りで、居並ぶ敵をなぎ倒す。',storm:'吹き荒れる風が、陣ごと切り裂く。'
+};
 const STATUS={weak:['与ダメ減少','bad'],weak40:['代償防御：与ダメ-40%','bad'],vuln:['被ダメ増加','bad'],emptyVuln:['手札切れ：被ダメ+50%','bad'],poison:['毒','bad']};
 const DEBUFFS=['weak','weak40','vuln','poison'];
 const stk=(p,k)=>p.st[k]?(p.st[k].stacks||1):0;
 const hasDebuff=p=>DEBUFFS.some(k=>p.st[k]);
 const bsOf=p=>p.bs||1;
+// 自分のバフはショップの効果上昇(amp)、受けたデバフは「かけた側」の効果上昇(dAmp)で強まる。
 const bb=p=>bsOf(p)*(p.amp||1), db=p=>bsOf(p)*(p.dAmp||1);
 const BUFF_MAX={atk:Infinity,crit:Infinity,mult:Infinity,guard:Infinity};
 const noBuff=()=>({atk:0,crit:0,mult:0,guard:0});
+// ショップ：4つの枠のうち購入できるのは2枠まで。購入した枠だけ強化できる。
+// 段階t（購入=1段階目）に必要なゴールドは 50×3^(t-1)。効果は段階×単位量。
 const SHOP={
  buff:{n:'バフ・デバフ効果',txt:t=>`バフ・デバフ効果 +${t*10}%`},
  acts:{n:'行動可能回数',txt:t=>`行動可能回数 +${t}`},
@@ -214,6 +213,7 @@ function shopMods(shop={},wins=0){
  const t=k=>Math.max(0,Math.floor(Number(shop[k])||0));
  return{amp:1+0.1*t('buff'),ap:BASE_AP+t('acts')+Math.floor((Number(wins)||0)/KILLS_PER_AP),lvm:1+0.05*t('lv'),handMax:HAND+t('hand')};
 }
+// レベル補正：体力・攻撃力の上昇量だけがショップで増える（被ダメ+のデメリットは据え置き）。
 const lvHP=(l,m=1)=>1+0.002*l*m, lvAtk=(l,m=1)=>1+0.005*l*m, lvTaken=l=>1+0.003*l;
 const xpNeed=l=>100*l, xpGain=k=>20*k;
 
@@ -221,6 +221,7 @@ function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1)
 function randomCardForType(type,r){
  const options=Object.entries(CARDS).filter(([,card])=>card.t===type);
  if(!options.length)throw new Error(`1巡抽選にカードがありません: ${type}`);
+ // 以前のカード枚数(c)を、カテゴリ内の出やすさとして引き継ぐ。
  const total=options.reduce((sum,[,card])=>sum+Math.max(1,Number(card.c)||1),0);
  let pick=Math.min(total-1,Math.floor(r()*total));
  for(const [key,card] of options){pick-=Math.max(1,Number(card.c)||1);if(pick<0)return key;}
@@ -229,8 +230,10 @@ function randomCardForType(type,r){
 function makeCycleBag(r,aoe){const bag=shuffle(BAG_TYPES.concat(aoe?['aoe']:[]),r).map(type=>randomCardForType(type,r));if(r()<0.25)bag.push(randomCardForType('heal',r));return bag;}
 function refillDeck(p,r){
  p.deck=makeCycleBag(r,p.aoe);
+ // 旧セーブとの互換性のため bagsSinceHeal / healDue は保持するが、抽選には使わない。
  p.bagsSinceHeal=0;p.healDue=false;
 }
+// 浄化は1回の対戦で1枚だけ。何回目のドローで出るかは対戦ごとにランダム（本人にも分からない）。
 function takeCard(p,r){
  p.drawn=(p.drawn||0)+1;
  if(p.cleansePos&&p.drawn===p.cleansePos){p.cleansePos=null;return 'cleanse';}
@@ -252,6 +255,7 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},shop=noShop(),p
  G.p[1-G.turn].gauge=40;
  G.p[0].b={...noBuff(),...run.buffs};
  const sm=shopMods(shop,run.wins),lv=Math.max(1,Number(perma.lv)||1);
+ // ショップ効果：バフ・デバフ効果、行動可能回数（1戦の総数）、カード保有最大量
  G.p[0].amp=sm.amp;G.p[0].handMax=sm.handMax;G.p[0].ap=G.p[0].apMax=sm.ap;
  draw(G.p[0],r);
  G.p[0].atkMultiplier=lvAtk(lv,sm.lvm);
@@ -265,13 +269,17 @@ function newGame(level,r=Math.random,run={wins:0,buffs:noBuff()},shop=noShop(),p
  return G;
 }
 function critRate(p,c){return Math.max(0,Math.round((CRIT_BASE+(p.b.crit||0)*10*bb(p)+((c&&c.crit)||0))*10)/10);}
+// 会心率が100%を超えた分は、超過1%ごとに会心倍率+0.05へ変換される（超過100%で+5.0）。
 const CRIT_OVER_STEP=0.05;
 const critOver=(p,c)=>Math.max(0,critRate(p,c)-100)*CRIT_OVER_STEP;
 function critMult(p,c){return Math.round((CRIT_MULT+p.b.mult*bb(p)+critOver(p,c))*10)/10;}
+// ダメージ軽減率は最大80%。80%を超えた分は反射倍率に変わる。
 const RED_CAP=0.8;
 const effRed=r=>Math.min(RED_CAP,r);
+// 攻撃バフと威圧は同じ効果量(10%/重)で相殺される。
 const atkTerm=me=>Math.max(0.1,1+((me.b.atk||0)*(me.amp||1)-stk(me,'weak')*(me.dAmp||1))*0.10*bsOf(me));
 const weakTerm=me=>Math.max(0.1,1-stk(me,'weak')*0.10*db(me))*(me.st.weak40?0.6:1);
+// 守りの構えの軽減と、鎧砕きの被ダメ増加(5%/重)は相殺される。
 const guardReduction=p=>(p.b.guard||0)*0.05*bb(p)*(p.defMultiplier||1);
 const defReduction=p=>guardReduction(p)-stk(p,'vuln')*0.05*db(p);
 const poisonDamage=p=>Math.round(POISON*stk(p,'poison')*db(p)*Math.max(0,1-effRed(guardReduction(p))));
@@ -298,15 +306,20 @@ function resolveIncoming(G,targetIndex,attackerIndex,damage,ev,meta={}){
   ev.push({k:meta.k||'hit',who:targetIndex,v:0,crit:!!meta.crit,hp:target.hp});
   return 0;
  }
+ // 相手の通常攻撃・特殊攻撃を受けたら特殊防御を使用可能にする。
+ // すでに特殊防御を構えている間は、次の構え直し権を付与しない。
  if(!target.specialDefense && (meta.k===undefined || meta.k==='hit' || meta.k==='specialHit')){
   target.specialDefenseReady=true;
  }
+ // 守りの構え・スキル防御・基礎防御を合算。軽減率は最大80%で、超過分は反射倍率として攻撃者へ反射する。
  const reduction=defReduction(target);
  if(reduction!==0){
+  // 軽減率は最大80%。80%を超えた防御バフ分は、そのぶん反射倍率として上乗せされる。
   const reflected=Math.round(amount*Math.max(0,reduction-RED_CAP));
   if(reflected>0)reflectDamage(G,targetIndex,attackerIndex,reflected,ev);
   amount=Math.round(amount*Math.max(0,1-effRed(reduction)));
  }
+ // 特殊防御を構えていない間だけ、被弾で使用権を得る。構え中は反射成功まで維持する。
  if(target.specialDefense){
   const cut=Math.round(amount*0.3);amount-=cut;
   const reflected=reflectDamage(G,targetIndex,attackerIndex,Math.round(cut*0.5),ev);
@@ -332,6 +345,7 @@ function pickTarget(G,t){
 }
 const foeIndexOf=(G,who,t)=>who===0?pickTarget(G,t):0;
 function nextTurn(G){const n=G.p.length;let i=G.turn;for(let s=0;s<n;s++){i=(i+1)%n;if(G.p[i].hp>0)return i;}return G.turn;}
+// 使えない札の判定（人間・CPU・描画で共通）
 const groupOf=c=>c.extra?'extra':c.buff?'buf':c.foe?'deb':null;
 function canPayDefCost(others){return others.length>=SAC_DEF_COST||others.some(k=>CARDS[k]?.sacrificeDefense);}
 function costOk(hand,idx){
@@ -358,6 +372,7 @@ function startTurn(G){
  if(regen>0){p.hp+=regen;ev.push({k:'turnRegen',who:G.turn,v:regen,hp:p.hp,max:p.max});}
  if((p.skipTurns||0)>0){p.skipTurns--;G.acts=0;ev.push({k:'skip',who:G.turn});return ev;}
  if(stk(p,'poison')){const dmg=poisonDamage(p);p.hp=Math.max(0,p.hp-dmg);ev.push({k:'poison',who:G.turn,v:dmg,hp:p.hp});if(G.turn!==0)G.exp+=dmg;checkWin(G);if(G.winner!==null)return ev;if(p.hp<=0){G.acts=0;ev.push({k:'down',who:G.turn});return ev;}}
+ // 行動可能回数を使い切った状態で手番が来たら、HPが0になって敗北する。
  if(p.ap!==undefined&&p.ap<=0){p.hp=0;G.acts=0;ev.push({k:'noAp',who:G.turn,hp:0});checkWin(G);return ev;}
  p.gauge+=GAUGE_TURN;spendGauge(G,ev);return ev;
 }
@@ -366,6 +381,7 @@ function endTurn(G){
  for(const k of Object.keys(p.st))if(p.st[k].turns!==undefined&&--p.st[k].turns<=0)delete p.st[k];
  G.turn=nextTurn(G);return startTurn(G);
 }
+/* index === -1 は手札の総入れ替え */
 function play(G,index,r=Math.random,options={}){
  const who=G.turn,me=G.p[who],foeIdx=foeIndexOf(G,who,options.target),foe=G.p[foeIdx],ev=[];
  if(me.hand.length===0)return ev;
@@ -390,6 +406,7 @@ function play(G,index,r=Math.random,options={}){
   const discarded=sacIdx.map(si=>me.hand.splice(si,1)[0]);
   const sacrificeCount=isCostCard?0:sacIdx.length,damageFactor=sacrificeCount>0?2*sacrificeCount:1;
   ev.push({k:'card',who,key});
+  // バフ・デバフ・追加札は、同じ種類の札を追加で選んで同時に使える。
   let multiKeys=[];
   if(options.multiIndices&&groupOf(c)){
    const mi=[...new Set(options.multiIndices.map(i=>i>index?i-1:i))].filter(i=>i>=0&&i<me.hand.length&&groupOf(CARDS[me.hand[i]])===groupOf(c)).sort((a,b)=>b-a);
@@ -422,6 +439,7 @@ function play(G,index,r=Math.random,options={}){
   if(c.slow)foe.gauge=Math.max(0,foe.gauge-c.slow);
   if(c.speed)me.gauge+=c.speed;
   if(c.extra){const keys=Object.keys(CARDS).filter(k=>k!=='cleanse'&&(!CARDS[k].multiOnly||me.aoe));const used=1+multiKeys.length,gain=used*2;for(let n=0;n<gain;n++){const added=keys[Math.floor(r()*keys.length)];me.hand.push(added);ev.push({k:'extra',who,card:added});}if(used>=3)ev.push({k:'extraKeep',who,count:used});else me.skipTurns=(me.skipTurns||0)+1;}
+  // 代償の自傷は攻撃・カード効果の解決後に適用する。自傷だけで敗北しない。
   if(sacrificeCount){
    me.hp=Math.max(1,me.hp-hpCost);
    ev.push({k:'sacrifice',who,count:sacrificeCount,hpCost,max:me.max,hp:me.hp,exactMatches});
@@ -432,6 +450,7 @@ function play(G,index,r=Math.random,options={}){
    }
   }
  }
+ // 行動可能回数は手番の最初のカード1枚だけが消費する。ワンモアで増えた行動は消費しない。
  if(index>=0&&me.ap!==undefined&&!G.apPaid){me.ap=Math.max(0,me.ap-1);G.apPaid=true;}
  G.acts--;G.used++;
  const k=ev[0]?.key;
@@ -478,13 +497,12 @@ function cpuChoose(G,level,r=Math.random){
 const $=id=>document.getElementById(id);
 const LV=['よわい','ふつう','つよい'];
 let G=null,busy=false,token=0,logs=[],displayHP=[HP_MAX,550],pileSignature=null,pendingAction=null;
-let save={run:null,G:null,bestWins:0,bestScore:0,gold:100,level:1,xp:0},confirmLevel=null,activeUser='local';
+let save={run:null,G:null,bestWins:0,bestScore:0,gold:100,level:1,xp:0},confirmLevel=null;
 const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:100,level:1,xp:0});
 function loadLocal(){
- activeUser='local';save=blankSave();
+ save=blankSave();
  try{
-  let raw=localStorage.getItem('kaishin3:local')||localStorage.getItem('kaishin3');
-  if(!raw){for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('kaishin3:')){raw=localStorage.getItem(key);if(raw)break;}}}
+  let raw=localStorage.getItem('kaishin3:local');
   if(raw)save={...save,...JSON.parse(raw)};
  }catch{}
  normalizeSave();store();$('app').hidden=false;title();
@@ -492,6 +510,7 @@ function loadLocal(){
 function normalizeSave(){
 save.level=Math.max(1,Math.floor(Number(save.level))||1);save.xp=Math.max(0,Number(save.xp)||0);
 if(!save.shop){
+ // 旧セーブ：スキル・極限強化に使ったゴールドを返して、ショップへ移行する。
  const OLD=[20,40,70,110,160];let refund=0;
  for(const k of ['atk','mult','def'])for(let i=0;i<(Number(save.skills?.[k])||0);i++)refund+=OLD[i]||0;
  const ec=Math.max(0,Math.floor(Number(save.extremeCount)||0));for(let i=1;i<=ec;i++)refund+=i*0.5;
@@ -510,6 +529,7 @@ if(save.G?.p)save.G.p.forEach(p=>{
  if(!Number.isInteger(p.bagsSinceHeal)||p.bagsSinceHeal<0)p.bagsSinceHeal=0;
  p.healDue=!!p.healDue;
  p.hand=p.hand.map(k=>CARDS[k]?k:'slash');p.deck=p.deck.filter(k=>CARDS[k]);
+ // 旧セーブの残りデッキは使い切ってから、新しい7種1巡へ移行する。
 });
 }
 const store=()=>{try{localStorage.setItem('kaishin3:local',JSON.stringify(save))}catch{}};
@@ -523,19 +543,31 @@ function stText(k,st,p){const n=st.stacks||1,b=db(p);
  return STATUS[k][0]+(st.turns!==undefined?` あと${st.turns}`:'');}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const name=i=>i?(G&&G.multi?`CPU${i}`:'CPU'):'あなた';
+function effectText(k,me,foe){
+ const c=CARDS[k],parts=[c.d];
+ if(c.power){const hits=c.hits||1;parts.push(`現在の目安ダメージ：通常 ${hitDamage(me,foe,c.power,false,c)}×${hits}／会心 ${hitDamage(me,foe,c.power,true,c)}×${hits}`);}
+ if(c.specialDefense)parts.push(me.specialDefense?'現在：発動待機中':me.specialDefenseReady?'現在：使用可能':'現在：相手の攻撃を受けるまで使用不可');
+ if(c.sacrificeDefense)parts.push(me.sacrificeDefense?'現在：すでに構えている（重ねがけ不可）':`手札${SAC_DEF_COST}枚（代償防御の札なら1枚）を消費して使用`);
+ if(c.foe){const dk=c.foe[0];parts.push(`相手の現在：${stk(foe,dk)}重 → ${stk(foe,dk)+1}重`);}
+ if(c.cleanse)parts.push(hasDebuff(me)?'現在：デバフあり（使用可能）':'現在：デバフがないので使えない');
+ if(c.aoe)parts.push('敵全員に1人ずつダメージを計算する');
+ if(c.buff||c.foe)if(bsOf(me)<1)parts.push('※このモードではバフ・デバフの効果は1/3');
+ return parts.join(' ');
+}
 function face(k){const c=CARDS[k];return `<em><span class="type-mark">${TYPE_MARK[c.t]}</span>${TYPES[c.t]}</em><strong>${c.n}</strong>`;}
 function moveCardTip(x,y){
  const tip=$('cardTip');if(!tip.classList.contains('show'))return;
- const half=Math.min(150,(window.innerWidth-24)/2);
- tip.style.left=`${Math.max(half+12,Math.min(window.innerWidth-half-12,x))}px`;
- tip.style.top=y>tip.offsetHeight+24?`${y-14}px`:`${Math.min(window.innerHeight-12,y+18)}px`;
- tip.style.transform=y>tip.offsetHeight+24?'translate(-50%,-100%)':'translate(-50%,0)';
+ const half=Math.min(150,(window.innerWidth-24)/2),left=Math.max(half+12,Math.min(window.innerWidth-half-12,x));
+ tip.style.left=`${left}px`;
+ if(y>tip.offsetHeight+24){tip.style.top=`${y-14}px`;tip.style.transform='translate(-50%,-100%)';}
+ else{tip.style.top=`${Math.min(window.innerHeight-12,y+18)}px`;tip.style.transform='translate(-50%,0)';}
 }
 function showCardTip(card,x,y){
  const k=card.dataset.card,c=CARDS[k];if(!c)return;
- const tip=$('cardTip');
+ const tip=$('cardTip'),me=G?.p?.[0],foe=G?G.p[G.multi?pickTarget(G):1]:null;
  tip.querySelector('.tip-title').textContent=`${TYPE_MARK[c.t]} ${c.n}`;
- tip.querySelector('.tip-effect').textContent=c.d;
+ tip.querySelector('.tip-flavor').textContent=FLAVOR[k]||'';
+ tip.querySelector('.tip-effect').textContent=`効果：${me&&foe&&!$('game').hidden?effectText(k,me,foe):c.d}`;
  tip.classList.add('show');tip.setAttribute('aria-hidden','false');moveCardTip(x,y);
 }
 function hideCardTip(){const tip=$('cardTip');tip.classList.remove('show');tip.setAttribute('aria-hidden','true');}
@@ -575,6 +607,7 @@ function animateHP(i,target,t,duration=720){
    if(t!==token){resolve();return;}
    const progress=Math.min(1,(now-started)/duration),eased=1-Math.pow(1-progress,3);
    const shown=Math.ceil(from+(to-from)*eased);
+   // The counter changes only when its displayed integer changes.
    if(shown!==lastShown&&label){label.textContent=`HP ${shown} / ${G.p[i].max}`;lastShown=shown;}
    if(progress<1)requestAnimationFrame(step);
    else{if(label)label.textContent=`HP ${Math.ceil(to)} / ${G.p[i].max}`;resolve();}
@@ -585,6 +618,7 @@ function animateHP(i,target,t,duration=720){
 function renderPile(){
  const pile=$('cardPile');if(!pile||!G)return;
  const all=G.playedCards||[],cards=all.slice(-4),n=cards.length;
+ // 同じカード山を毎回作り直さない。新しいカードが追加されたときだけ描画する。
  const signature=`${all.length}|${cards.map(entry=>`${entry.key}:${entry.who}`).join('|')}`;
  if(signature===pileSignature)return;
  pileSignature=signature;
@@ -610,17 +644,8 @@ if(G.winner!==null&&G.multi){
   else{$('banner').textContent=`ゲームオーバー　第${G.round}戦で敗北`;$('stageAction').innerHTML=`<button class="btn main" id="again">最初から挑戦する（複数対戦）</button>`;}}
  else if(G.winner!==null){const o=G.over||{wins:save.run?.wins||0,score:Math.round(75+(save.run?.exp||0)/100)};if(G.winner===0){$('banner').textContent=`勝利！ ${save.run.wins}連勝`;$('stageAction').textContent='次の敵へ自動で進みます…';}else{$('banner').textContent=`ゲームオーバー　${o.wins}連勝　${o.score}ゴールド獲得`;$('stageAction').innerHTML=`<button class="btn main" id="again">最初から挑戦する</button> <a class="btn" href="#shop">ショップ</a>`;}}
 }
-function log(t){logs.unshift(t);logs.length=Math.min(logs.length,24);}
+function log(t){logs.unshift(t);logs.length=Math.min(logs.length,8);}
 
-function playCardFx(key){
- const layer=$('fxLayer'),c=CARDS[key];if(!layer||!c)return;
- const cls=key==='slash'||key==='combo'?'fx-slash':key==='storm'?'fx-magic':key==='sdef'||key==='sacrificeDefense'?'fx-barrier':c.t==='buf'||c.buff?'fx-arrow buff':c.t==='deb'||c.foe?'fx-arrow deb down':c.t==='heal'?'fx-arrow heal':'fx-impact';
- const txt=cls.includes('buff')||cls.includes('heal')?'↑':cls.includes('deb')?'↓':'';
- const node=document.createElement('div');
- node.className='fx '+cls;node.textContent=txt;
- layer.appendChild(node);void node.offsetWidth;
- setTimeout(()=>node.remove(),900);
-}
 let sfxContext=null;
 function playSfx(kind){
  try{
@@ -655,55 +680,85 @@ function playSfx(kind){
  }catch(_){}
 }
 
+const COL={red:'#ef4444',yel:'#f2c14e',org:'#fb923c',deb:'#38bdf8',heal:'#a3e635',mag:'#a78bfa',bar:'#22d3ee',blue:'#2563eb'};
+function flash(c,dur=260,n=1){
+ const d=document.createElement('div');d.style.cssText=`position:fixed;inset:0;pointer-events:none;z-index:99;box-shadow:inset 0 0 70px 28px ${c}`;
+ document.body.appendChild(d);
+ d.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:dur/n,iterations:n}).onfinish=()=>d.remove();
+}
+function fxOn(who,kind){
+ const el=$('s'+who);if(!el)return;if(getComputedStyle(el).position==='static')el.style.position='relative';
+ const d=document.createElement('div'),C={slash:COL.red,impact:COL.yel,buf:COL.org,deb:COL.deb,heal:COL.heal,magic:COL.mag,barrier:COL.bar}[kind];
+ const arrow=['buf','deb','heal'].includes(kind);
+ d.style.cssText=`position:absolute;left:50%;top:50%;pointer-events:none;z-index:5;color:${C};`+(arrow?'font:900 44px/1 sans-serif;':kind==='slash'?`width:70%;height:5px;background:linear-gradient(90deg,transparent,${C},transparent);`:`width:90px;height:90px;border-radius:50%;border:4px solid ${C};`+(kind==='magic'?`background:radial-gradient(${C}88,transparent 70%);`:''));
+ if(arrow)d.textContent=kind==='deb'?'↓':'↑';
+ el.appendChild(d);
+ const r=kind==='slash'?'rotate(-20deg)':'',mv=kind==='deb'?-20:20;
+ d.animate(arrow?[{opacity:0,transform:`translate(-50%,calc(-50% + ${mv}px))`},{opacity:1,offset:.3},{opacity:0,transform:`translate(-50%,calc(-50% - ${mv}px))`}]:[{opacity:0,transform:`translate(-50%,-50%) ${r} scale(.3)`},{opacity:1,offset:.4,transform:`translate(-50%,-50%) ${r} scale(1)`},{opacity:0,transform:`translate(-50%,-50%) ${r} scale(1.3)`}],{duration:450}).onfinish=()=>d.remove();
+}
+let lastKey=null;
+function fxEvent(e){
+ const me=e.who===0,k=e.k;
+ if(k==='card'){lastKey=e.key;const c=CARDS[e.key];
+  if(c.t==='buf'||c.buff)me?flash(COL.org):fxOn(e.who,'buf');
+  else if(e.key==='sdef'||e.key==='sacrificeDefense')me?flash(COL.bar):fxOn(e.who,'barrier');}
+ else if(['hit','specialHit','poison','reflect'].includes(k)){
+  if(me)flash(COL.red,e.crit?520:260);
+  else fxOn(e.who,lastKey==='storm'?'magic':['slash','combo'].includes(lastKey)?'slash':'impact');}
+ else if(k==='debuff')me?flash(COL.deb):fxOn(e.who,'deb');
+ else if(k==='heal'||k==='turnRegen')me?flash(COL.heal):fxOn(e.who,'heal');
+ else if(k==='sacrificeDefenseUsed')me?flash(COL.blue):fxOn(e.who,'barrier');
+}
 async function show(events,t){
  for(const e of events){
   if(t!==token)return;
+  fxEvent(e);
   playSfx(e.k==='poison'||e.k==='reflect'?'hit':e.k);
-  let ms=450,hpTask=null,hpChange=null;
+  let ms=250,hpTask=null,hpChange=null;
   if(e.k==='card'){
    G.playedCards=G.playedCards||[];G.playedCards.push({key:e.key,who:e.who});
    if(G.playedCards.length>40)G.playedCards.splice(0,G.playedCards.length-40);
    $('banner').textContent=`${name(e.who)}の「${CARDS[e.key].n}」`;
-   log(`${name(e.who)}：${CARDS[e.key].n}`);renderPile();playCardFx(e.key);ms=e.who?900:650;
+   log(`${name(e.who)}：${CARDS[e.key].n}`);renderPile();
   }
-  else if(e.k==='redraw'){$('banner').textContent=`${name(e.who)}は手札を入れ替えた`;log($('banner').textContent);ms=600;}
-  else if(e.k==='costDiscard'){$('banner').textContent=`${name(e.who)}は手札${e.cards.length}枚を消費`;log(`　消費したカード：${e.cards.map(k=>CARDS[k]?.n||'?').join('、')}`);ms=600;}
-  else if(e.k==='extra'){$('banner').textContent=`追加で「${CARDS[e.card].n}」を獲得`;log(`　「${CARDS[e.card].n}」を追加獲得`);ms=500;}
+  else if(e.k==='redraw'){$('banner').textContent=`${name(e.who)}は手札を入れ替えた`;log($('banner').textContent);}
+  else if(e.k==='costDiscard'){$('banner').textContent=`${name(e.who)}は手札${e.cards.length}枚を消費`;log(`　消費したカード：${e.cards.map(k=>CARDS[k]?.n||'?').join('、')}`);}
+  else if(e.k==='extra'){$('banner').textContent=`追加で「${CARDS[e.card].n}」を獲得`;log(`　「${CARDS[e.card].n}」を追加獲得`);}
   else if(e.k==='sacrifice'){
    const matchMsg=e.exactMatches>=2?`完全一致${e.exactMatches}枚！追加回復が発生` :e.exactMatches===1?'完全一致1枚！自傷ダメージ無効':'完全一致なし';
    $('banner').textContent=e.exactMatches>=2?'代償共鳴！HP回復':e.exactMatches===1?'完全一致！自傷無効':'カードを犠牲にして火力上昇！';
    log(`　手札${e.count}枚を犠牲にし、期待ダメージ×${2*e.count}。${matchMsg}。自傷${e.hpCost}ダメージ（HP ${e.hp}/${e.max}）`);
-   hpChange={who:e.who,hp:e.hp,duration:420};ms=520;
+   hpChange={who:e.who,hp:e.hp,duration:200};
   }
   else if(e.k==='sacrificeBonusHeal'){
    $('banner').textContent=e.v>0?'代償共鳴！HP +20%':'代償共鳴！HPは最大';
    log(`　同じカードが2枚以上一致！HPを${e.v}回復（HP ${e.hp}/${e.max}）`);
-   hpChange={who:e.who,hp:e.hp,duration:760};ms=760;
+   hpChange={who:e.who,hp:e.hp,duration:200};
   }
-  else if(e.k==='multi'){$('banner').textContent=`${e.count}枚同時使用！効果2倍`;log(`　${e.count}枚を同時使用し、効果が2倍`);ms=650;}
-  else if(e.k==='extraKeep'){$('banner').textContent=`${e.count}枚同時使用！ターン継続`;log(`　${e.count}枚の追加札で獲得枚数×2、手番を休まず継続`);ms=650;}
-  else if(e.k==='noAp'){$('banner').textContent='行動可能回数を使い切った…HPが0になる';log('　行動可能回数を使い切ったため、HPが0になった');hpChange={who:e.who,hp:0,duration:720};ms=900;}
-  else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');ms=700;}
+  else if(e.k==='multi'){$('banner').textContent=`${e.count}枚同時使用！効果2倍`;log(`　${e.count}枚を同時使用し、効果が2倍`);}
+  else if(e.k==='extraKeep'){$('banner').textContent=`${e.count}枚同時使用！ターン継続`;log(`　${e.count}枚の追加札で獲得枚数×2、手番を休まず継続`);}
+  else if(e.k==='noAp'){$('banner').textContent='行動可能回数を使い切った…HPが0になる';log('　行動可能回数を使い切ったため、HPが0になった');hpChange={who:e.who,hp:0,duration:200};}
+  else if(e.k==='skip'){$('banner').textContent=`${name(e.who)}は代償によりこの手番を休む`;log('　行動せずに手番を終了');}
   else if(['hit','poison','reflect','specialHit'].includes(e.k)){
    if(e.k==='poison')$('banner').textContent=`${name(e.who)}に毒ダメージ`;
    if(e.k==='reflect')$('banner').textContent=`${name(e.who)}に反射ダメージ`;
    if(e.k==='specialHit')$('banner').textContent='特殊攻撃が命中！';
    if(e.k==='hit'&&e.crit)$('banner').textContent='会心！';
    log(`　${name(e.who)}に${e.v}ダメージ${e.crit?'（会心）':e.k==='reflect'?'（反射）':e.k==='specialHit'?'（特殊攻撃）':e.k==='poison'?'（毒）':''}`);
-   if(e.hp!==undefined)hpChange={who:e.who,hp:e.hp,duration:e.k==='poison'?650:720};
-   ms=e.crit?900:550;
+   if(e.hp!==undefined)hpChange={who:e.who,hp:e.hp,duration:200};
+   
   }
-  else if(e.k==='turnRegen'){$('banner').textContent=`${name(e.who)}のHPがターン経過で回復`;log(`　ターン開始時にHPが${e.v}回復（HP ${e.hp}/${e.max}）`);hpChange={who:e.who,hp:e.hp,duration:650};}
-  else if(e.k==='heal'){$('banner').textContent=e.maxUp?'最大HP上昇！ 全回復':`${name(e.who)}が回復`;log(e.maxUp?`　最大HPが${e.oldMax}から${e.max}に上昇し、全回復`:`　HPが${e.v}回復`);if(e.hp!==undefined)hpChange={who:e.who,hp:e.hp,duration:700};}
-  else if(e.k==='sdef'){$('banner').textContent=`${name(e.who)}は特殊防御を構えた`;log('　特殊防御を発動待機');ms=650;}
-  else if(e.k==='sacrificeDefense'){$('banner').textContent=`${name(e.who)}は代償防御を構えた`;log('　札を消費して、次に受ける攻撃を完全に防ぐ構えを取った');ms=650;}
-  else if(e.k==='sacrificeDefenseUsed'){$('banner').textContent=`${name(e.who)}の代償防御！攻撃を完全に防いだ`;log(`　${name(e.who)}は攻撃を完全に防御した`);ms=850;}
-  else if(e.k==='sdefUsed'){$('banner').textContent=`${name(e.who)}の特殊防御が反射して消えた`;log('　反射が発生し、特殊防御の効果が消えた');ms=550;}
-  else if(e.k==='debuff'){const lab={weak:'威圧',vuln:'鎧砕き',poison:'毒'}[e.key]||e.key;$('banner').textContent=`${name(e.who)}に${lab}（${e.stacks}重）`;log(`　${name(e.who)}に「${lab}」${e.stacks}重`);ms=600;}
-  else if(e.k==='cleanse'){$('banner').textContent=`${name(e.who)}はデバフをすべて解除した`;log('　デバフをすべて解除');ms=700;}
-  else if(e.k==='down'){$('banner').textContent=`${name(e.who)}を撃破！`;log(`　${name(e.who)}を撃破！`);ms=700;}
-  else if(e.k==='more'){$('banner').textContent=`${name(e.who)}はワンモア！`;log('　ワンモア！');ms=600;}
-  if(e.who!==0){ms=Math.max(80,Math.ceil(ms/2));if(hpChange)hpChange.duration=Math.max(80,Math.ceil(hpChange.duration/2));}
+  else if(e.k==='turnRegen'){$('banner').textContent=`${name(e.who)}のHPがターン経過で回復`;log(`　ターン開始時にHPが${e.v}回復（HP ${e.hp}/${e.max}）`);hpChange={who:e.who,hp:e.hp,duration:200};}
+  else if(e.k==='heal'){$('banner').textContent=e.maxUp?'最大HP上昇！ 全回復':`${name(e.who)}が回復`;log(e.maxUp?`　最大HPが${e.oldMax}から${e.max}に上昇し、全回復`:`　HPが${e.v}回復`);if(e.hp!==undefined)hpChange={who:e.who,hp:e.hp,duration:200};}
+  else if(e.k==='sdef'){$('banner').textContent=`${name(e.who)}は特殊防御を構えた`;log('　特殊防御を発動待機');}
+  else if(e.k==='sacrificeDefense'){$('banner').textContent=`${name(e.who)}は代償防御を構えた`;log('　札を消費して、次に受ける攻撃を完全に防ぐ構えを取った');}
+  else if(e.k==='sacrificeDefenseUsed'){$('banner').textContent=`${name(e.who)}の代償防御！攻撃を完全に防いだ`;log(`　${name(e.who)}は攻撃を完全に防御した`);}
+  else if(e.k==='sdefUsed'){$('banner').textContent=`${name(e.who)}の特殊防御が反射して消えた`;log('　反射が発生し、特殊防御の効果が消えた');}
+  else if(e.k==='debuff'){const lab={weak:'威圧',vuln:'鎧砕き',poison:'毒'}[e.key]||e.key;$('banner').textContent=`${name(e.who)}に${lab}（${e.stacks}重）`;log(`　${name(e.who)}に「${lab}」${e.stacks}重`);}
+  else if(e.k==='cleanse'){$('banner').textContent=`${name(e.who)}はデバフをすべて解除した`;log('　デバフをすべて解除');}
+  else if(e.k==='down'){$('banner').textContent=`${name(e.who)}を撃破！`;log(`　${name(e.who)}を撃破！`);}
+  else if(e.k==='more'){$('banner').textContent=`${name(e.who)}はワンモア！`;log('　ワンモア！');}
+  if(e.who!==0)ms=150;else if(e.k==="hit")ms=e.crit?520:260;
   sideAll();if(hpChange)hpTask=animateHP(hpChange.who,hpChange.hp,t,hpChange.duration);await Promise.all([wait(ms),hpTask||Promise.resolve()]);
  }
 }
@@ -770,9 +825,9 @@ async function advance(events){
  while(t===token&&G.winner===null){
   if(G.p[G.turn].hand.length===0){G.acts=0;pendingAction=null;$('stageAction').innerHTML='';log(`${name(G.turn)}：手札がないため、補充されるまで行動できない`);$('banner').textContent=`${name(G.turn)}は手札がないため行動できない`;render();}
   if(G.p[G.turn].hp<=0)G.acts=0;
-  if(G.acts<=0){const ev=endTurn(G);if(G.winner===null){$('banner').textContent=`${name(G.turn)}の手番`;}render();await wait(500);await show(ev,t);continue;}
+  if(G.acts<=0){const ev=endTurn(G);if(G.winner===null){$('banner').textContent=`${name(G.turn)}の手番`;}render();await wait(200);await show(ev,t);continue;}
   if(G.turn===0)break;
-  persist();render();await wait(350);if(t!==token)return;
+  persist();render();await wait(150);if(t!==token)return;
   await show(play(G,cpuChoose(G,G.level)),t);
  }
  if(t!==token)return;
@@ -883,6 +938,7 @@ $('list').innerHTML=Object.keys(CARDS).map(k=>{
  return `<div class="card ${c.t}" data-card="${k}" data-mark="${TYPE_MARK[c.t]}" tabindex="0">${face(k)}<span class="card-count">${label}</span></div>`;
 }).join('');
 
+/* ===== ローカル保存：サーバー・ログイン・オンライン機能なし ===== */
 loadLocal();
 tree();
 route();
