@@ -81,7 +81,7 @@ button{font:inherit;cursor:pointer}
 .cards .card:hover,.cards .card:focus-visible{transform:translateY(-3px);z-index:15}
 .card em{font-style:normal;font-size:11px;font-weight:900;color:var(--c);display:flex;align-items:center;gap:5px}.type-mark{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid currentColor;border-radius:50%;font-size:13px;line-height:1}.card em .type-mark{font-size:13px}
 .card strong{font-family:var(--disp);font-size:18px;line-height:1.3}
-.card[aria-disabled="true"]{opacity:1;filter:none;cursor:not-allowed}
+.card[aria-disabled="true"]{opacity:1!important;filter:none!important;cursor:not-allowed}.hand .card,.hand .card:disabled,.hand .card[aria-disabled="true"]{opacity:1!important;filter:none!important;-webkit-filter:none!important;background-color:var(--paper)!important;color:var(--sumi)!important}
 .card[aria-disabled="true"]:hover{transform:none}
 .card-count{margin-top:auto;font-size:11px;font-weight:700;color:var(--c)}
 #game{border:2px solid #d3b66a;border-radius:16px;padding:14px;background:linear-gradient(150deg,#1a2d49,#101d32);box-shadow:0 6px 14px #0004}
@@ -142,7 +142,7 @@ li{margin-bottom:4px}
  <h2>勝ち方</h2><p>自分の初期HPは1100です。最初の敵の基礎HPは450（つよいCPUは540）。敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。先に相手のHPを0にした方の勝ちです。先攻はランダムで、後攻は速力40を持って始まります。次の敵へ進むときは、勝利時の残りHPに最大HPの20%を回復して引き継ぎます。</p>
  <h2>手番とカード補充</h2><p>自分またはCPUの手番が始まるたびに、そのプレイヤーのHPが最大HPの3%回復します（最大HPを超えません）。</p><ul><li>手札7枚から1枚を使います。使うと次のカードを1枚補充します。</li><li>カード補充はカテゴリ巡回方式です。攻撃・特殊攻撃・防御・特殊防御・バフ・デバフ・ワンモア・追加札が各巡1枚ずつランダムな順番で出ます。</li><li>同じ巡の中で基本カテゴリは重複しません。回復カードは各巡に25%の確率で追加されます。</li><li>攻撃やバフなど、各カテゴリ内の具体的なカードもランダムに選ばれます。</li><li>使いたい札がないときは、1行動を使って手札を全部入れ替えられます。交換後も手札の枚数は変わらず、カードの種類だけが変わります。</li><li>手札が0枚になった場合、手札切れとなり、3ターンの間、受けるダメージが50%増加します。手札は通常どおり補充されます。</li><li>「代償の追加札」はランダムなカードを2枚獲得する代わりに、次の自分の手番を丸ごと休みます。追加札は手札から複数選んで同時に使え、獲得枚数は「使用枚数+1」になります。3枚以上同時に使うと手番を休まず継続できます。</li><li>バフ・デバフ札（足止めを除く）は、同じ種類の札を追加で選んで同時に使うと、全ての効果が2倍になります。</li></ul>
  <h2>犠牲と火力補正</h2><ul><li>ダメージを与えるカードを使う前に、手札から犠牲にするカードを選べます。犠牲0枚なら補正はありません。1枚以上犠牲にすると、期待ダメージに「1.5＋犠牲カード数」を掛けます。攻撃効果がすべて解決した後、犠牲1枚につき最大HPの3%（複数枚なら枚数分）の自傷ダメージを受けます。自傷でHPが0以下になる場合はHP1で踏みとどまります。強化対象と完全一致する犠牲カードが1枚なら自傷0、2枚以上なら自傷0に加えて最大HPの20%を回復します。</li></ul><h2>会心（ランダム要素）</h2><ul><li>攻撃は基本5%の確率で会心になり、ダメージが5倍になります。会心率に上限はありません。100%を超えると攻撃は必ず会心になります。</li><li>「集中」で会心率が10%ずつ上がり、会心率に上限はありません。100%を超えると必ず会心になります。</li><li>「会心の心得」を使うたびに倍率が1.0ずつ上がります（上限なし）。</li><li>会心率が100%を超えた分は、超過1%ごとに会心倍率+0.05（超過100%で+5.0）に変換されます。</li><li>ダメージ＝基本値 ×（力溜め・威圧）×（会心倍率）×（鎧砕き・守りの構え）</li></ul>
- <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>【行動可能回数】1戦で使えるカードの回数に上限があります（初期10回。ショップで増加し、敵を5体倒すごとに上限+1）。消費するのは手番の最初の行動1回だけで、ワンモアで増えた行動は消費しません。使い切った状態で次の手番が来ると、HPが0になって敗北します（最後の行動と、そのワンモアは通常どおり使えます）。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
+ <h2>速力とワンモア</h2><ul><li>手番が来るたびに速力が20たまります。</li><li>100たまると100を使って、その手番の行動が1回増えます。</li><li>1回の手番で行動できるのは3回までです。</li><li>【行動可能回数】1戦で使えるカードの回数に上限があります（初期5回。ショップで増加し、敵を3体倒すごとに上限+1）。消費するのは手番の最初の行動1回だけで、ワンモアで増えた行動は消費しません。使い切った状態で次の手番が来ると、HPが0になって敗北します（最後の行動と、そのワンモアは通常どおり使えます）。</li><li>ワンモア札は初段で50ダメージを与えますが、次の攻撃（ダメージのある札1枚）が半分になります。半減は攻撃するまで残ります。</li></ul>
  <h2>防御・特殊カード</h2><ul><li>「守りの構え」は受ける攻撃ダメージを1枚につき5%減らします。防御バフと合算し、ダメージ軽減率の上限は80%です。80%を超えた防御バフ分は、そのぶん反射倍率として相手へ反射されます。</li><li>「特殊防御」は相手の攻撃を受けるまで使用できません。使用後、次に受ける攻撃のダメージを30%減らし、軽減分の50%を相手に反射します。反射ダメージが発生すると効果が消え、再び攻撃を受けるまで使用できません。</li><li>「代償防御」は使うとき手札を2枚消費（捨てる）します。ただし消費する札が「代償防御」なら、その1枚だけで足ります。次に受ける攻撃を必ず完全に防ぎ、防御後のデメリットはありません。すでに構えている間と、消費できる札がないときは使えません。</li><li>「特殊攻撃」は相手の最大HPの1/20（5%）を基礎ダメージとして与えます。会心や攻撃力バフの影響は受けませんが、相手の防御効果は適用されます。</li></ul>
  <h2>バフと引き継ぎ</h2><ul><li>バフは永続で、同じ札を使うほど上限なく積み重なります。デバフと同じ効果量なので、デバフを打ち消せます。</li><li>勝つと、あなたのバフ・最大HP・残りHPを次の対戦に引き継ぎます。次の敵へ進む前に、現在の手札から2枚を選んで引き継げます。次の敵へ進む際、最大HPの20%分を回復します（最大HPを超えません）。</li><li>「手当て」の回復で最大HPを超える場合、最大HPが5%上昇してHPが全回復します。この最大HP上昇も次の対戦へ引き継がれます。</li><li>敵のHPと攻撃力は、倒した敵の数に応じて「0.9×（倒した敵の数+1）」倍になります。</li><li>負けるとゲームオーバーで、連勝とバフはなくなります。</li></ul>
  <h2>デバフ</h2><ul><li>デバフは永続で、その対戦が終わるまで消えません。同じ札を重ねるほど効果が上がります。</li><li>効果量はバフと同じです。威圧は1重につき与ダメ-10%（力溜めの+10%と相殺）、鎧砕きは1重につき被ダメ+5%（守りの構えの-5%と相殺）、毒刃は1重につき手番開始時45ダメージ（守りの構えで軽減）。</li><li>「浄化」は自分のデバフをすべて解除します。1回の対戦で1枚だけ、ランダムなタイミングで手札に現れます（相手にも1枚）。使わずに倒しきると出ないこともあります。</li></ul><h2>複数対戦モード</h2><ul><li>自分とCPU3人の3連戦です。難易度は固定で選べません。第2戦は敵HP+50%、第3戦は敵HP+100%で、HPとバフは次の戦いへ引き継ぎ（HPは最大HPの20%回復）。3連勝で1000ゴールドを獲得します。途中で負けると報酬はありません。CPUは全員あなたを狙います。3人とも倒せば勝ち、あなたのHPが0になると負けです。</li><li>敵パネルをクリックすると、単体攻撃・特殊攻撃・デバフなどの対象を選べます。倒した敵の順番は飛ばされます。</li><li>専用カード「全体攻撃」（薙ぎ払い・烈風陣）が1巡に1枚加わり、敵全員にダメージを与えます。</li><li>ショップ・レベルの効果と行動可能回数の制限は適用されません。バフとデバフの効果は1/3になります。連勝・経験値には影響しません（ゴールドは3連勝の報酬のみ）。</li></ul><h2>レベル</h2><p>敵を倒すと経験値（20×現在の連勝数）を得ます。レベルアップに必要な経験値は「100×現在のレベル」です。レベル1つにつき、最大HP+0.2%・攻撃力+0.5%・受けるダメージ+0.3%（デメリット）になります。</p><h2>ゴールドとショップ</h2><p>ゲームオーバー時に、あなたが与えたダメージの期待値の合計÷200がゴールドになります。会心の運に左右されません。ゴールドは「ショップ」で使えます。枠は「バフ・デバフ効果+10%」「行動可能回数+1」「レベル補正量+5%」「カード保有最大量+1」の4つで、購入できるのは2枠までです。購入した枠は同じ量ずつ何度でも強化できます。費用は購入・強化とも「50×3^(段階-1)」ゴールドで、効果はゲームオーバーになっても消えません。</p>
@@ -207,7 +207,7 @@ const SHOP={
  lv:{n:'レベル補正量',txt:t=>`レベル補正量 +${t*5}%`},
  hand:{n:'カード保有最大量',txt:t=>`カード保有最大量 +${t}`}
 };
-const SHOP_BUY_MAX=2,BASE_AP=10,KILLS_PER_AP=5;
+const SHOP_BUY_MAX=2,BASE_AP=5,KILLS_PER_AP=3;
 const shopCost=t=>50*Math.pow(3,t-1);
 const noShop=()=>({buff:0,acts:0,lv:0,hand:0});
 function shopMods(shop={},wins=0){
@@ -507,8 +507,8 @@ function cpuChoose(G,level,r=Math.random){
 const $=id=>document.getElementById(id);
 const LV=['よわい','ふつう','つよい'];
 let G=null,busy=false,token=0,logs=[],displayHP=[HP_MAX,550],pileSignature=null,pendingAction=null;
-let save={run:null,G:null,bestWins:0,bestScore:0,gold:100,level:1,xp:0},confirmLevel=null,activeUser='local';
-const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:100,level:1,xp:0});
+let save={run:null,G:null,bestWins:0,bestScore:0,gold:0,level:1,xp:0},confirmLevel=null,activeUser='local';
+const blankSave=()=>({run:null,G:null,bestWins:0,bestScore:0,gold:0,level:1,xp:0});
 function loadLocal(){
  activeUser='local';save=blankSave();
  try{
@@ -800,27 +800,20 @@ function finish(){
 function persist(){if(G&&G.multi)return;save.G=G;store();}
 async function advance(events){
  const t=token;busy=true;render();
- try{
-  await show(events,t);
-  while(t===token&&G.winner===null){
-   if(G.p[G.turn].hand.length===0){G.acts=0;pendingAction=null;$('stageAction').innerHTML='';log(`${name(G.turn)}：手札がないため、補充されるまで行動できない`);$('banner').textContent=`${name(G.turn)}は手札がないため行動できない`;render();}
-   if(G.p[G.turn].hp<=0)G.acts=0;
-   if(G.acts<=0){const ev=endTurn(G);if(G.winner===null){$('banner').textContent=`${name(G.turn)}の手番`;}render();await wait(500);await show(ev,t);continue;}
-   if(G.turn===0)break;
-   persist();render();await wait(350);if(t!==token)return;
-   await show(play(G,cpuChoose(G,G.level)),t);
-  }
-  if(t!==token)return;
-  finish();persist();
-  if(G.winner===null)$('banner').textContent=`あなたの手番（行動 残り${G.acts}回${G.p[0].ap!==undefined?`／行動可能回数 ${G.p[0].ap}/${G.p[0].apMax}`:''}）`;
-  render();
-  if(G.winner===0&&!G.multi){renderCarryChoice();}
- }catch(err){
-  console.error('ターン処理エラー:',err);
-  if(t===token){$('banner').textContent='処理中にエラーが発生しました。操作を再開できます。';log('　演出処理でエラーが発生したため、進行を復旧しました。');persist();render();}
- }finally{
-  if(t===token)busy=false;
+ await show(events,t);
+ while(t===token&&G.winner===null){
+  if(G.p[G.turn].hand.length===0){G.acts=0;pendingAction=null;$('stageAction').innerHTML='';log(`${name(G.turn)}：手札がないため、補充されるまで行動できない`);$('banner').textContent=`${name(G.turn)}は手札がないため行動できない`;render();}
+  if(G.p[G.turn].hp<=0)G.acts=0;
+  if(G.acts<=0){const ev=endTurn(G);if(G.winner===null){$('banner').textContent=`${name(G.turn)}の手番`;}render();await wait(500);await show(ev,t);continue;}
+  if(G.turn===0)break;
+  persist();render();await wait(350);if(t!==token)return;
+  await show(play(G,cpuChoose(G,G.level)),t);
  }
+ if(t!==token)return;
+ busy=false;finish();persist();
+ if(G.winner===null)$('banner').textContent=`あなたの手番（行動 残り${G.acts}回${G.p[0].ap!==undefined?`／行動可能回数 ${G.p[0].ap}/${G.p[0].apMax}`:''}）`;
+ render();
+ if(G.winner===0&&!G.multi){renderCarryChoice();}
 }
 function startMulti(round=1){
  pendingAction=null;pileSignature=null;enter();if(round===1)multiCarry=null;G=newMultiGame(MULTI_LEVEL,Math.random,round,multiCarry);displayHP=G.p.map(q=>q.hp);logs=[];$('stageAction').innerHTML='';
@@ -855,7 +848,7 @@ function tree(){
    :`<button class="btn main" data-shop-buy="${k}" ${!full&&save.gold>=cost?'':'disabled'}>${full?'購入枠がいっぱい':`購入（${cost}G）`}</button>`;
   return `<div class="branch shop-card"><h3>${s.n}</h3><div class="node ${has?'got':''}">${has?`現在：${s.txt(t)}（${t}段階）<br>次：${s.txt(t+1)}`:`未購入<br>購入で ${s.txt(1)}`}</div>${btn}</div>`;
  }).join('');
- $('tree').innerHTML=`<p class="meta" style="grid-column:1/-1;margin:0">購入済み ${owned} / ${SHOP_BUY_MAX} 枠　／　次の対戦：行動可能回数 ${m.ap}回（基本${BASE_AP}＋ショップ${save.shop.acts||0}＋撃破ボーナス${Math.floor(wins/KILLS_PER_AP)}）・カード保有 ${m.handMax}枚</p>`+cards;
+ $('tree').innerHTML=`<p class="meta" style="grid-column:1/-1;margin:0">購入済み ${owned} / ${SHOP_BUY_MAX} 枠　／　次の対戦：行動可能回数 ${m.ap}回（基本${BASE_AP}＋ショップ${save.shop.acts||0}＋連勝${Math.floor(wins/KILLS_PER_AP)}）・カード保有 ${m.handMax}枚</p>`+cards;
 }
 function begin(level){
  if(alive()){const g=Math.round((save.run.exp+(save.G&&!save.G.done?save.G.exp:0))/200);save.gold+=g;save.G=null;tree();}
