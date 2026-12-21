@@ -32,7 +32,6 @@ button{font:inherit;cursor:pointer}
 .side.active{border-color:var(--gold)}
 .side[hidden]{display:none}
 #enemies{display:flex;flex-direction:column;gap:12px}
-#enemies .side{min-height:190px;justify-content:center}
 #game.multi #enemies{flex-direction:row;gap:8px}
 #game.multi #enemies .side{flex:1;min-width:0;padding:8px}
 #game.multi .side.enemy:not(.down){cursor:pointer}
@@ -681,56 +680,6 @@ function playSfx(kind){
  }catch(_){}
 }
 
-const COL={red:'#ef4444',yel:'#f2c14e',org:'#fb923c',deb:'#38bdf8',heal:'#a3e635',mag:'#a78bfa',bar:'#22d3ee',blue:'#2563eb'};
-function flash(c,dur=260,n=1){
- const d=document.createElement('div');d.style.cssText=`position:fixed;inset:0;pointer-events:none;z-index:99;box-shadow:inset 0 0 70px 28px ${c}`;
- document.body.appendChild(d);
- d.animate([{opacity:0},{opacity:1,offset:.3},{opacity:0}],{duration:dur/n,iterations:n}).onfinish=()=>d.remove();
-}
-function fxOn(who,kind){
- const el=$('s'+who);if(!el||el.hidden)return;const R=el.getBoundingClientRect(),X=R.left+R.width/2,Y=R.top+R.height/2;
- const C={slash:COL.red,impact:COL.yel,buf:COL.org,deb:COL.deb,heal:COL.heal,magic:COL.mag,barrier:COL.bar}[kind],T='translate(-50%,-50%)';
- // 要素を作って動かす共通処理
- const mk=(css,frames,o={},txt='')=>{const d=document.createElement('div');d.style.cssText=`position:fixed;left:${X}px;top:${Y}px;pointer-events:none;z-index:99;color:${C};${css}`;d.textContent=txt;document.body.appendChild(d);let on=true;const track=()=>{if(!on)return;const r=el.getBoundingClientRect();d.style.left=`${r.left+r.width/2}px`;d.style.top=`${r.top+r.height/2}px`;requestAnimationFrame(track)};track();d.animate(frames,{duration:600,fill:'both',...o}).onfinish=()=>{on=false;d.remove()};return d;};
- const sparks=(n,dist,size=8)=>{for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.5,r=dist*(.6+Math.random()*.6);
-  mk(`width:${size}px;height:${size}px;border-radius:50%;background:${C};box-shadow:0 0 10px 3px ${C}`,[{opacity:1,transform:`${T} scale(1)`},{opacity:0,transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) scale(.2)`}],{duration:500,easing:'ease-out'});}};
- const shake=()=>el.animate([{transform:'translate(0)'},{transform:'translate(-8px,2px)'},{transform:'translate(7px,-2px)'},{transform:'translate(-4px,1px)'},{transform:'translate(0)'}],{duration:260});
- const W=Math.max(R.width,200);
- if(kind==='slash'){shake();
-  [-28,24].forEach((deg,i)=>mk(`width:${W}px;height:14px;border-radius:7px;background:linear-gradient(90deg,transparent,${C} 30%,#fff 50%,${C} 70%,transparent);box-shadow:0 0 22px 6px ${C};transform-origin:left center`,
-   [{opacity:0,transform:`translate(-50%,-50%) rotate(${deg}deg) scaleX(0)`},{opacity:1,offset:.35,transform:`translate(-50%,-50%) rotate(${deg}deg) scaleX(1)`},{opacity:0,transform:`translate(-50%,-50%) rotate(${deg}deg) scaleX(1.1)`}],{delay:i*90,duration:420}));
-  sparks(10,110,6);}
- else if(kind==='impact'){shake();
-  mk(`width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff,${C} 40%,transparent 70%)`,[{opacity:1,transform:`${T} scale(.2)`},{opacity:0,transform:`${T} scale(2.6)`}],{duration:380,easing:'ease-out'});
-  [0,120].forEach(dl=>mk(`width:130px;height:130px;border-radius:50%;border:8px solid ${C};box-shadow:0 0 24px ${C},inset 0 0 18px ${C}`,[{opacity:1,transform:`${T} scale(.2)`},{opacity:0,transform:`${T} scale(2.2)`}],{delay:dl,duration:520,easing:'ease-out'}));
-  sparks(12,120);}
- else if(kind==='magic'){shake();
-  mk(`width:190px;height:190px;border-radius:50%;border:4px dashed ${C};background:radial-gradient(${C}66,transparent 70%);box-shadow:0 0 30px ${C}`,[{opacity:0,transform:`${T} rotate(0) scale(.3)`},{opacity:1,offset:.3,transform:`${T} rotate(120deg) scale(1)`},{opacity:0,transform:`${T} rotate(300deg) scale(1.4)`}],{duration:700});
-  mk(`width:120px;height:120px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px ${C}`,[{opacity:0,transform:`${T} rotate(0) scale(1.4)`},{opacity:1,offset:.4,transform:`${T} rotate(-90deg) scale(.9)`},{opacity:0,transform:`${T} rotate(-240deg) scale(.4)`}],{duration:700});
-  sparks(16,130,7);}
- else if(kind==='barrier'){
-  mk(`width:180px;height:180px;border-radius:50%;border:6px solid ${C};background:radial-gradient(transparent 45%,${C}55 80%);box-shadow:0 0 30px 6px ${C},inset 0 0 30px ${C}`,[{opacity:0,transform:`${T} scale(.4)`},{opacity:1,offset:.3,transform:`${T} scale(1)`},{opacity:.8,offset:.7,transform:`${T} scale(1.05)`},{opacity:0,transform:`${T} scale(1.25)`}],{duration:700});
-  mk(`width:140px;height:140px;border-radius:50%;border:3px dashed #fff;`,[{opacity:0,transform:`${T} rotate(0)`},{opacity:.9,offset:.3},{opacity:0,transform:`${T} rotate(180deg)`}],{duration:700});
-  sparks(8,100,6);}
- else{ // buf / deb / heal：矢印が3本、時間差で流れる＋光の輪
-  const dir=kind==='deb'?1:-1,txt=kind==='deb'?'↓':'↑';
-  mk(`width:120px;height:120px;border-radius:50%;background:radial-gradient(${C}88,transparent 70%)`,[{opacity:0,transform:`${T} scale(.4)`},{opacity:1,offset:.4,transform:`${T} scale(1.2)`},{opacity:0,transform:`${T} scale(1.6)`}],{duration:700});
-  [-46,0,46].forEach((dx,i)=>mk(`font:900 70px/1 sans-serif;text-shadow:0 0 14px ${C},0 0 28px ${C}`,[{opacity:0,transform:`translate(calc(-50% + ${dx}px),calc(-50% - ${dir*40}px))`},{opacity:1,offset:.4},{opacity:0,transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dir*45}px))`}],{delay:i*110,duration:600},txt));
-  sparks(8,90,6);}
-}
-let lastKey=null;
-function fxEvent(e){
- const me=e.who===0,k=e.k;
- if(k==='card'){lastKey=e.key;const c=CARDS[e.key];
-  if(c.t==='buf'||c.buff)me?flash(COL.org):fxOn(e.who,'buf');
-  else if(e.key==='sdef'||e.key==='sacrificeDefense')me?flash(COL.bar):fxOn(e.who,'barrier');}
- else if(['hit','specialHit','poison','reflect'].includes(k)){
-  if(me)flash(COL.red,e.crit?520:260);
-  else fxOn(e.who,lastKey==='storm'?'magic':['slash','combo'].includes(lastKey)?'slash':'impact');}
- else if(k==='debuff')me?flash(COL.deb):fxOn(e.who,'deb');
- else if(k==='heal'||k==='turnRegen')me?flash(COL.heal):fxOn(e.who,'heal');
- else if(k==='sacrificeDefenseUsed')me?flash(COL.blue):fxOn(e.who,'barrier');
-}
 async function show(events,t){
  for(const e of events){
   if(t!==token)return;
@@ -779,8 +728,8 @@ async function show(events,t){
   else if(e.k==='cleanse'){$('banner').textContent=`${name(e.who)}はデバフをすべて解除した`;log('　デバフをすべて解除');}
   else if(e.k==='down'){$('banner').textContent=`${name(e.who)}を撃破！`;log(`　${name(e.who)}を撃破！`);}
   else if(e.k==='more'){$('banner').textContent=`${name(e.who)}はワンモア！`;log('　ワンモア！');}
-  if(e.who!==0)ms=150;else if(e.k==="hit")ms=e.crit?520:260;
-  sideAll();fxEvent(e);if(hpChange)hpTask=animateHP(hpChange.who,hpChange.hp,t,hpChange.duration);await Promise.all([wait(ms),hpTask||Promise.resolve()]);
+  if(e.who!==0)ms=100;
+  sideAll();if(hpChange)hpTask=animateHP(hpChange.who,hpChange.hp,t,hpChange.duration);await Promise.all([wait(ms),hpTask||Promise.resolve()]);
  }
 }
 
