@@ -691,7 +691,7 @@ function fxOn(who,kind){
  const el=$('s'+who);if(!el||el.hidden)return;const R=el.getBoundingClientRect(),X=R.left+R.width/2,Y=R.top+R.height/2;
  const C={slash:COL.red,impact:COL.yel,buf:COL.org,deb:COL.deb,heal:COL.heal,magic:COL.mag,barrier:COL.bar}[kind],T='translate(-50%,-50%)';
  // 要素を作って動かす共通処理
- const mk=(css,frames,o={},txt='')=>{const d=document.createElement('div');d.style.cssText=`position:fixed;left:${X}px;top:${Y}px;pointer-events:none;z-index:99;color:${C};${css}`;d.textContent=txt;document.body.appendChild(d);d.animate(frames,{duration:600,fill:'both',...o}).onfinish=()=>d.remove();return d;};
+ const mk=(css,frames,o={},txt='')=>{const d=document.createElement('div');d.style.cssText=`position:fixed;left:${X}px;top:${Y}px;pointer-events:none;z-index:99;color:${C};${css}`;d.textContent=txt;document.body.appendChild(d);let on=true;const track=()=>{if(!on)return;const r=el.getBoundingClientRect();d.style.left=`${r.left+r.width/2}px`;d.style.top=`${r.top+r.height/2}px`;requestAnimationFrame(track)};track();d.animate(frames,{duration:600,fill:'both',...o}).onfinish=()=>{on=false;d.remove()};return d;};
  const sparks=(n,dist,size=8)=>{for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.5,r=dist*(.6+Math.random()*.6);
   mk(`width:${size}px;height:${size}px;border-radius:50%;background:${C};box-shadow:0 0 10px 3px ${C}`,[{opacity:1,transform:`${T} scale(1)`},{opacity:0,transform:`translate(calc(-50% + ${Math.cos(a)*r}px),calc(-50% + ${Math.sin(a)*r}px)) scale(.2)`}],{duration:500,easing:'ease-out'});}};
  const shake=()=>el.animate([{transform:'translate(0)'},{transform:'translate(-8px,2px)'},{transform:'translate(7px,-2px)'},{transform:'translate(-4px,1px)'},{transform:'translate(0)'}],{duration:260});
