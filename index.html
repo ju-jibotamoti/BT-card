@@ -654,7 +654,7 @@ if(G.winner!==null&&G.multi){
   if(G.winner===0&&G.round<MULTI_ROUNDS){$('banner').textContent=`第${G.round}戦クリア！ CPU3人を撃破した`;$('stageAction').innerHTML=`<button class="btn main" id="multiNext">第${G.round+1}戦へ（敵HP+${Math.round((MULTI_HP[G.round]-1)*100)}%）</button>`;}
   else if(G.winner===0){$('banner').textContent=`3連勝達成！ ${MULTI_REWARD}ゴールド獲得`;$('stageAction').innerHTML=`<button class="btn main" id="again">もう一度（複数対戦）</button>`;}
   else{$('banner').textContent=`ゲームオーバー　第${G.round}戦で敗北`;$('stageAction').innerHTML=`<button class="btn main" id="again">最初から挑戦する（複数対戦）</button>`;}}
- else if(G.winner!==null){const o=G.over;if(G.winner===0){$('banner').textContent=`勝利！ ${save.run.wins}連勝`;$('stageAction').textContent='次の敵へ自動で進みます…';}else{$('banner').textContent=`ゲームオーバー　${o.wins}連勝　${o.score}ゴールド獲得`;$('stageAction').innerHTML=`<button class="btn main" id="again">最初から挑戦する</button> <a class="btn" href="#shop">ショップ</a>`;}}
+ else if(G.winner!==null){const o=G.over||{wins:save.run?.wins||0,score:Math.round((save.run?.exp||0)/200)};if(G.winner===0){$('banner').textContent=`勝利！ ${save.run.wins}連勝`;$('stageAction').textContent='次の敵へ自動で進みます…';}else{$('banner').textContent=`ゲームオーバー　${o.wins}連勝　${o.score}ゴールド獲得`;$('stageAction').innerHTML=`<button class="btn main" id="again">最初から挑戦する</button> <a class="btn" href="#shop">ショップ</a>`;}}
 }
 function log(t){logs.unshift(t);logs.length=Math.min(logs.length,24);}
 
